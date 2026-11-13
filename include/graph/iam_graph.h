@@ -119,8 +119,8 @@ size_t remove_vertex_iam_graph(iam_graph_s * const graph, size_t const index, vo
 /// @brief Gets the vertex element at index in structure.
 /// @param graph Structure to get from.
 /// @param index Index location of vertex.
-/// @param buffer Element buffer to save vertex.
-void get_vertex_iam_graph(iam_graph_s const * const graph, size_t const index, void * const buffer);
+/// @return Pointer to retrieved element in structure.
+void * get_vertex_iam_graph(iam_graph_s const * const graph, size_t const index);
 
 /// @brief Inserts a single edge weight element into the structure.
 /// @param graph Structure to insert into.
@@ -149,9 +149,8 @@ bool contains_edge_iam_graph(iam_graph_s const * const graph, size_t const index
 /// @param graph Structure to get from.
 /// @param index_one First vertex index of edge.
 /// @param index_two Second vertex index of edge.
-/// @param buffer Element buffer to save edge.
-/// @return Array index of retrieved element in structure.
-size_t get_edge_iam_graph(iam_graph_s const * const graph, size_t const index_one, size_t const index_two, void * const buffer);
+/// @return Pointer to retrieved element in structure.
+void * get_edge_iam_graph(iam_graph_s const * const graph, size_t const index_one, size_t const index_two);
 
 /// @brief Calculates the number of edges that are incident to the vertex index.
 /// @param graph Structure to get from.

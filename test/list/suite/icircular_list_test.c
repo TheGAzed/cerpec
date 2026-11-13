@@ -57,10 +57,9 @@ TEST COPY_01(void) {
     ASSERT_EQ(NIL, replica.empty);
 
     for (size_t i = 0; i < ICIRCULAR_LIST_CHUNK - 1; ++i) {
-        int t = 0, r = 0;
-        get_icircular_list(&test, i, &t);
-        get_icircular_list(&replica, i, &r);
-        ASSERT_EQ(t, r);
+        int * t = get_icircular_list(&test, i);
+        int * r = get_icircular_list(&replica, i);
+        ASSERT_EQ(*t, *r);
     }
 
     destroy_icircular_list(&test, intdst, NULL);
@@ -84,10 +83,9 @@ TEST COPY_02(void) {
     ASSERT_EQ(NIL, replica.empty);
 
     for (size_t i = 0; i < ICIRCULAR_LIST_CHUNK; ++i) {
-        int t = 0, r = 0;
-        get_icircular_list(&test, i, &t);
-        get_icircular_list(&replica, i, &r);
-        ASSERT_EQ(t, r);
+        int * t = get_icircular_list(&test, i);
+        int * r = get_icircular_list(&replica, i);
+        ASSERT_EQ(*t, *r);
     }
 
     destroy_icircular_list(&test, intdst, NULL);
@@ -111,10 +109,9 @@ TEST COPY_03(void) {
     ASSERT_EQ(NIL, replica.empty);
 
     for (size_t i = 0; i < ICIRCULAR_LIST_CHUNK + 1; ++i) {
-        int t = 0, r = 0;
-        get_icircular_list(&test, i, &t);
-        get_icircular_list(&replica, i, &r);
-        ASSERT_EQ(t, r);
+        int * t = get_icircular_list(&test, i);
+        int * r = get_icircular_list(&replica, i);
+        ASSERT_EQ(*t, *r);
     }
 
     destroy_icircular_list(&test, intdst, NULL);
@@ -190,9 +187,8 @@ TEST GET_01(void) {
     }
 
     for (int i = 0; i < ICIRCULAR_LIST_CHUNK - 1; ++i) {
-        int t = 0;
-        get_icircular_list(&test, (size_t)i, &t);
-        ASSERT_EQ(i, t);
+        int * t = get_icircular_list(&test, (size_t)i);
+        ASSERT_EQ(i, *t);
     }
 
     destroy_icircular_list(&test, intdst, NULL);
@@ -208,9 +204,8 @@ TEST GET_02(void) {
     }
 
     for (int i = 0; i < ICIRCULAR_LIST_CHUNK; ++i) {
-        int t = 0;
-        get_icircular_list(&test, (size_t)i, &t);
-        ASSERT_EQ(i, t);
+        int * t = get_icircular_list(&test, (size_t)i);
+        ASSERT_EQ(i, *t);
     }
 
     destroy_icircular_list(&test, intdst, NULL);
@@ -226,9 +221,8 @@ TEST GET_03(void) {
     }
 
     for (int i = 0; i < ICIRCULAR_LIST_CHUNK + 1; ++i) {
-        int t = 0;
-        get_icircular_list(&test, (size_t)i, &t);
-        ASSERT_EQ(i, t);
+        int * t = get_icircular_list(&test, (size_t)i);
+        ASSERT_EQ(i, *t);
     }
 
     destroy_icircular_list(&test, intdst, NULL);
@@ -413,9 +407,8 @@ TEST SHIFT_NEXT_01(void) {
 
 
     for (int i = 0; i < ICIRCULAR_LIST_CHUNK - 1; ++i) {
-        int t = 0;
-        get_icircular_list(&test, 0, &t);
-        ASSERT_EQ(i, t);
+        int * t = get_icircular_list(&test, 0);
+        ASSERT_EQ(i, *t);
 
         shift_next_icircular_list(&test, 1);
     }
@@ -434,9 +427,8 @@ TEST SHIFT_NEXT_02(void) {
 
 
     for (int i = 0; i < ICIRCULAR_LIST_CHUNK; ++i) {
-        int t = 0;
-        get_icircular_list(&test, 0, &t);
-        ASSERT_EQ(i, t);
+        int * t = get_icircular_list(&test, 0);
+        ASSERT_EQ(i, *t);
 
         shift_next_icircular_list(&test, 1);
     }
@@ -455,9 +447,8 @@ TEST SHIFT_NEXT_03(void) {
 
 
     for (int i = 0; i < ICIRCULAR_LIST_CHUNK + 1; ++i) {
-        int t = 0;
-        get_icircular_list(&test, 0, &t);
-        ASSERT_EQ(i, t);
+        int * t = get_icircular_list(&test, 0);
+        ASSERT_EQ(i, *t);
 
         shift_next_icircular_list(&test, 1);
     }
@@ -482,9 +473,8 @@ TEST SPLICE_01(void) {
     splice_icircular_list(&one, &two, one.length); // concatenate
 
     for (int i = 0; i < ICIRCULAR_LIST_CHUNK - 1; ++i) {
-        int t = 0;
-        get_icircular_list(&one, (size_t)i, &t);
-        ASSERT_EQ(i, t);
+        int * t = get_icircular_list(&one, (size_t)i);
+        ASSERT_EQ(i, *t);
     }
 
     destroy_icircular_list(&one, intdst, NULL);
@@ -508,9 +498,8 @@ TEST SPLICE_02(void) {
     splice_icircular_list(&one, &two, one.length); // concatenate
 
     for (int i = 0; i < ICIRCULAR_LIST_CHUNK; ++i) {
-        int t = 0;
-        get_icircular_list(&one, (size_t)i, &t);
-        ASSERT_EQ(i, t);
+        int * t = get_icircular_list(&one, (size_t)i);
+        ASSERT_EQ(i, *t);
     }
 
     destroy_icircular_list(&one, intdst, NULL);
@@ -534,9 +523,8 @@ TEST SPLICE_03(void) {
     splice_icircular_list(&one, &two, one.length); // concatenate
 
     for (int i = 0; i < ICIRCULAR_LIST_CHUNK + 1; ++i) {
-        int t = 0;
-        get_icircular_list(&one, (size_t)i, &t);
-        ASSERT_EQ(i, t);
+        int * t = get_icircular_list(&one, (size_t)i);
+        ASSERT_EQ(i, *t);
     }
 
     destroy_icircular_list(&one, intdst, NULL);
@@ -555,15 +543,13 @@ TEST SPLIT_01(void) {
     icircular_list_s split = slice_icircular_list(&test, 0, test.length / 2);
 
     for (int i = 0; i < (ICIRCULAR_LIST_CHUNK - 1) / 2; ++i) {
-        int s = 0;
-        get_icircular_list(&split, (size_t)i, &s);
-        ASSERT_EQ(i, s);
+        int * s = get_icircular_list(&split, (size_t)i);
+        ASSERT_EQ(i, *s);
     }
 
     for (int i = (ICIRCULAR_LIST_CHUNK - 1) / 2; i < ICIRCULAR_LIST_CHUNK - 1; ++i) {
-        int t = 0;
-        get_icircular_list(&test, (size_t)(i) - (ICIRCULAR_LIST_CHUNK - 1) / 2, &t);
-        ASSERT_EQ(i, t);
+        int * t = get_icircular_list(&test, (size_t)(i) - (ICIRCULAR_LIST_CHUNK - 1) / 2);
+        ASSERT_EQ(i, *t);
     }
 
     destroy_icircular_list(&test, intdst, NULL);
@@ -582,15 +568,13 @@ TEST SPLIT_02(void) {
     icircular_list_s split = slice_icircular_list(&test, 0, test.length / 2);
 
     for (int i = 0; i < ICIRCULAR_LIST_CHUNK / 2; ++i) {
-        int s = 0;
-        get_icircular_list(&split, (size_t)i, &s);
-        ASSERT_EQ(i, s);
+        int * s = get_icircular_list(&split, (size_t)i);
+        ASSERT_EQ(i, *s);
     }
 
     for (int i = ICIRCULAR_LIST_CHUNK / 2; i < ICIRCULAR_LIST_CHUNK; ++i) {
-        int t = 0;
-        get_icircular_list(&test, (size_t)(i) - ICIRCULAR_LIST_CHUNK / 2, &t);
-        ASSERT_EQ(i, t);
+        int * t = get_icircular_list(&test, (size_t)(i) - ICIRCULAR_LIST_CHUNK / 2);
+        ASSERT_EQ(i, *t);
     }
 
     destroy_icircular_list(&test, intdst, NULL);
@@ -609,15 +593,13 @@ TEST SPLIT_03(void) {
     icircular_list_s split = slice_icircular_list(&test, 0, test.length / 2);
 
     for (int i = 0; i < (ICIRCULAR_LIST_CHUNK + 1) / 2; ++i) {
-        int s = 0;
-        get_icircular_list(&split, (size_t)i, &s);
-        ASSERT_EQ(i, s);
+        int * s = get_icircular_list(&split, (size_t)i);
+        ASSERT_EQ(i, *s);
     }
 
     for (int i = (ICIRCULAR_LIST_CHUNK + 1) / 2; i < ICIRCULAR_LIST_CHUNK + 1; ++i) {
-        int t = 0;
-        get_icircular_list(&test, (size_t)(i) - (ICIRCULAR_LIST_CHUNK + 1) / 2, &t);
-        ASSERT_EQ(i, t);
+        int * t = get_icircular_list(&test, (size_t)(i) - (ICIRCULAR_LIST_CHUNK + 1) / 2);
+        ASSERT_EQ(i, *t);
     }
 
     destroy_icircular_list(&test, intdst, NULL);
@@ -635,15 +617,13 @@ TEST EXTRACT_01(void) {
 
     icircular_list_s extract = extract_icircular_list(&test, intfilodd, NULL);
     for (int i = 0; i < ICIRCULAR_LIST_CHUNK - 1; i += 2) {
-        int s = 0;
-        get_icircular_list(&test, (size_t)(i) / 2, &s);
-        ASSERT_EQ(i, s);
+        int * s = get_icircular_list(&test, (size_t)(i) / 2);
+        ASSERT_EQ(i, *s);
     }
 
     for (int i = 1; i < ICIRCULAR_LIST_CHUNK - 1; i += 2) {
-        int e = 0;
-        get_icircular_list(&extract, (size_t)(i) / 2, &e);
-        ASSERT_EQ(i, e);
+        int * e = get_icircular_list(&extract, (size_t)(i) / 2);
+        ASSERT_EQ(i, *e);
     }
 
     destroy_icircular_list(&test, intdst, NULL);
@@ -661,15 +641,13 @@ TEST EXTRACT_02(void) {
 
     icircular_list_s extract = extract_icircular_list(&test, intfilodd, NULL);
     for (int i = 0; i < ICIRCULAR_LIST_CHUNK; i += 2) {
-        int s = 0;
-        get_icircular_list(&test, (size_t)(i) / 2, &s);
-        ASSERT_EQ(i, s);
+        int * s = get_icircular_list(&test, (size_t)(i) / 2);
+        ASSERT_EQ(i, *s);
     }
 
     for (int i = 1; i < ICIRCULAR_LIST_CHUNK; i += 2) {
-        int e = 0;
-        get_icircular_list(&extract, (size_t)(i) / 2, &e);
-        ASSERT_EQ(i, e);
+        int * e = get_icircular_list(&extract, (size_t)(i) / 2);
+        ASSERT_EQ(i, *e);
     }
 
     destroy_icircular_list(&test, intdst, NULL);
@@ -687,15 +665,13 @@ TEST EXTRACT_03(void) {
 
     icircular_list_s extract = extract_icircular_list(&test, intfilodd, NULL);
     for (int i = 0; i < ICIRCULAR_LIST_CHUNK + 1; i += 2) {
-        int s = 0;
-        get_icircular_list(&test, (size_t)(i) / 2, &s);
-        ASSERT_EQ(i, s);
+        int * s = get_icircular_list(&test, (size_t)(i) / 2);
+        ASSERT_EQ(i, *s);
     }
 
     for (int i = 1; i < ICIRCULAR_LIST_CHUNK + 1; i += 2) {
-        int e = 0;
-        get_icircular_list(&extract, (size_t)(i) / 2, &e);
-        ASSERT_EQ(i, e);
+        int * e = get_icircular_list(&extract, (size_t)(i) / 2);
+        ASSERT_EQ(i, *e);
     }
 
     destroy_icircular_list(&test, intdst, NULL);
@@ -715,9 +691,8 @@ TEST MAP_01(void) {
     each_icircular_list(&test, intincrement, &value);
 
     for (int i = 0; i < ICIRCULAR_LIST_CHUNK - 1; ++i) {
-        int a = 0;
-        get_icircular_list(&test, (size_t)i, &a);
-        ASSERT_EQ(i + value, a);
+        int * a = get_icircular_list(&test, (size_t)i);
+        ASSERT_EQ(i + value, *a);
     }
 
     destroy_icircular_list(&test, intdst, NULL);
@@ -736,9 +711,8 @@ TEST MAP_02(void) {
     each_icircular_list(&test, intincrement, &value);
 
     for (int i = 0; i < ICIRCULAR_LIST_CHUNK; ++i) {
-        int a = 0;
-        get_icircular_list(&test, (size_t)i, &a);
-        ASSERT_EQ(i + value, a);
+        int * a = get_icircular_list(&test, (size_t)i);
+        ASSERT_EQ(i + value, *a);
     }
 
     destroy_icircular_list(&test, intdst, NULL);
@@ -757,9 +731,8 @@ TEST MAP_03(void) {
     each_icircular_list(&test, intincrement, &value);
 
     for (int i = 0; i < ICIRCULAR_LIST_CHUNK + 1; ++i) {
-        int a = 0;
-        get_icircular_list(&test, (size_t)i, &a);
-        ASSERT_EQ(i + value, a);
+        int * a = get_icircular_list(&test, (size_t)i);
+        ASSERT_EQ(i + value, *a);
     }
 
     destroy_icircular_list(&test, intdst, NULL);
@@ -777,9 +750,8 @@ TEST APPLY_01(void) {
     apply_icircular_list(&test, intqsort, NULL);
 
     for (int i = 0; i < ICIRCULAR_LIST_CHUNK - 1; ++i) {
-        int a = 0;
-        get_icircular_list(&test, (size_t)i, &a);
-        ASSERT_EQ(i, a);
+        int * a = get_icircular_list(&test, (size_t)i);
+        ASSERT_EQ(i, *a);
     }
 
     destroy_icircular_list(&test, intdst, NULL);
@@ -797,9 +769,8 @@ TEST APPLY_02(void) {
     apply_icircular_list(&test, intqsort, NULL);
 
     for (int i = 0; i < ICIRCULAR_LIST_CHUNK; ++i) {
-        int a = 0;
-        get_icircular_list(&test, (size_t)i, &a);
-        ASSERT_EQ(i, a);
+        int * a = get_icircular_list(&test, (size_t)i);
+        ASSERT_EQ(i, *a);
     }
 
     destroy_icircular_list(&test, intdst, NULL);
@@ -817,9 +788,8 @@ TEST APPLY_03(void) {
     apply_icircular_list(&test, intqsort, NULL);
 
     for (int i = 0; i < ICIRCULAR_LIST_CHUNK + 1; ++i) {
-        int a = 0;
-        get_icircular_list(&test, (size_t)i, &a);
-        ASSERT_EQ(i, a);
+        int * a = get_icircular_list(&test, (size_t)i);
+        ASSERT_EQ(i, *a);
     }
 
     destroy_icircular_list(&test, intdst, NULL);
@@ -838,9 +808,8 @@ TEST APPLY_04(void) {
     apply_icircular_list(&test, intqsort, NULL);
 
     for (int i = 0; i < ICIRCULAR_LIST_CHUNK - 1; ++i) {
-        int a = 0;
-        get_icircular_list(&test, (size_t)i, &a);
-        ASSERT_EQ(i, a);
+        int * a = get_icircular_list(&test, (size_t)i);
+        ASSERT_EQ(i, *a);
     }
 
     destroy_icircular_list(&test, intdst, NULL);
@@ -859,9 +828,8 @@ TEST APPLY_05(void) {
     apply_icircular_list(&test, intqsort, NULL);
 
     for (int i = 0; i < ICIRCULAR_LIST_CHUNK; ++i) {
-        int a = 0;
-        get_icircular_list(&test, (size_t)i, &a);
-        ASSERT_EQ(i, a);
+        int * a = get_icircular_list(&test, (size_t)i);
+        ASSERT_EQ(i, *a);
     }
 
     destroy_icircular_list(&test, intdst, NULL);
@@ -880,9 +848,8 @@ TEST APPLY_06(void) {
     apply_icircular_list(&test, intqsort, NULL);
 
     for (int i = 0; i < ICIRCULAR_LIST_CHUNK + 1; ++i) {
-        int a = 0;
-        get_icircular_list(&test, (size_t)i, &a);
-        ASSERT_EQ(i, a);
+        int * a = get_icircular_list(&test, (size_t)i);
+        ASSERT_EQ(i, *a);
     }
 
     destroy_icircular_list(&test, intdst, NULL);

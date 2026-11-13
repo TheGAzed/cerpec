@@ -317,11 +317,9 @@ bool contains_fbsearch_tree(fbsearch_tree_s const * const tree, void const * con
     return false;
 }
 
-size_t get_max_fbsearch_tree(fbsearch_tree_s const * const tree, void * const buffer) {
+void * get_max_fbsearch_tree(fbsearch_tree_s const * const tree) {
     error(tree && "Parameter can't be NULL.");
     error(tree->length && "Can't get element from empty structure.");
-    error(buffer && "Parameter can't be NULL.");
-    error(tree != buffer && "Parameters can't be equal.");
     error(tree->elements && "Paremeter can't be NULL.");
     error(tree->parent && "Paremeter can't be NULL.");
     error(tree->node[FBST_LEFT] && "Paremeter can't be NULL.");
@@ -343,15 +341,12 @@ size_t get_max_fbsearch_tree(fbsearch_tree_s const * const tree, void * const bu
         maximum = i;
     }
 
-    memcpy(buffer, tree->elements + (maximum * tree->size), tree->size);
-    return maximum;
+    return tree->elements + (maximum * tree->size);
 }
 
-size_t get_min_fbsearch_tree(fbsearch_tree_s const * const tree, void * const buffer) {
+void * get_min_fbsearch_tree(fbsearch_tree_s const * const tree) {
     error(tree && "Parameter can't be NULL.");
     error(tree->length && "Can't get element from empty structure.");
-    error(buffer && "Parameter can't be NULL.");
-    error(tree != buffer && "Parameters can't be equal.");
     error(NIL != tree->root && "Paremeter can't be NIL.");
     error(tree->elements && "Paremeter can't be NULL.");
     error(tree->parent && "Paremeter can't be NULL.");
@@ -373,8 +368,7 @@ size_t get_min_fbsearch_tree(fbsearch_tree_s const * const tree, void * const bu
         minimum = i;
     }
 
-    memcpy(buffer, tree->elements + (minimum * tree->size), tree->size);
-    return minimum;
+    return tree->elements + (minimum * tree->size);
 }
 
 void remove_max_fbsearch_tree(fbsearch_tree_s * const tree, void * const buffer) {
@@ -457,13 +451,10 @@ void remove_min_fbsearch_tree(fbsearch_tree_s * const tree, void * const buffer)
     _fbsearch_tree_fill_hole(tree, hole);
 }
 
-size_t get_floor_fbsearch_tree(fbsearch_tree_s const * const tree, void const * const element, void * const buffer) {
+void * get_floor_fbsearch_tree(fbsearch_tree_s const * const tree, void const * const element) {
     error(tree && "Parameter can't be NULL.");
     error(tree->length && "Can't get element from empty structure.");
-    error(buffer && "Parameter can't be NULL.");
     error(tree != element && "Parameters can't be equal.");
-    error(tree != buffer && "Parameters can't be equal.");
-    error(buffer != element && "Parameters can't be equal.");
     error(tree->elements && "Paremeter can't be NULL.");
     error(tree->parent && "Paremeter can't be NULL.");
     error(tree->node[FBST_LEFT] && "Paremeter can't be NULL.");
@@ -497,21 +488,17 @@ size_t get_floor_fbsearch_tree(fbsearch_tree_s const * const tree, void const * 
 
     if (NIL == floor) {
         // element was NOT found, thus return an error
-        error(false && "Element not found in tree->");
+        error(false && "Element not found in tree.");
         exit(EXIT_FAILURE);
     }
 
-    memcpy(buffer, tree->elements + (floor * tree->size), tree->size);
-    return floor;
+    return tree->elements + (floor * tree->size);
 }
 
-size_t get_ceil_fbsearch_tree(fbsearch_tree_s const * const tree, void const * const element, void * const buffer) {
+void * get_ceil_fbsearch_tree(fbsearch_tree_s const * const tree, void const * const element) {
     error(tree && "Parameter can't be NULL.");
     error(tree->length && "Can't get element from empty structure.");
-    error(buffer && "Parameter can't be NULL.");
     error(tree != element && "Parameters can't be equal.");
-    error(tree != buffer && "Parameters can't be equal.");
-    error(buffer != element && "Parameters can't be equal.");
     error(tree->elements && "Paremeter can't be NULL.");
     error(tree->parent && "Paremeter can't be NULL.");
     error(tree->node[FBST_LEFT] && "Paremeter can't be NULL.");
@@ -545,12 +532,11 @@ size_t get_ceil_fbsearch_tree(fbsearch_tree_s const * const tree, void const * c
 
     if (NIL == ceil) {
         // element was NOT found, thus return an error
-        error(false && "Element not found in tree->");
+        error(false && "Element not found in tree.");
         exit(EXIT_FAILURE);
     }
 
-    memcpy(buffer, tree->elements + (ceil * tree->size), tree->size);
-    return ceil;
+    return tree->elements + (ceil * tree->size);
 }
 
 void remove_floor_fbsearch_tree(fbsearch_tree_s * const tree, void const * const element, void * const buffer) {
@@ -627,13 +613,10 @@ void remove_ceil_fbsearch_tree(fbsearch_tree_s * const tree, void const * const 
     _fbsearch_tree_fill_hole(tree, hole);
 }
 
-size_t get_successor_fbsearch_tree(fbsearch_tree_s const * const tree, void const * const element, void * const buffer) {
+void * get_successor_fbsearch_tree(fbsearch_tree_s const * const tree, void const * const element) {
     error(tree && "Parameter can't be NULL.");
     error(tree->length && "Can't get element from empty structure.");
-    error(buffer && "Parameter can't be NULL.");
     error(tree != element && "Parameters can't be equal.");
-    error(tree != buffer && "Parameters can't be equal.");
-    error(buffer != element && "Parameters can't be equal.");
     error(tree->elements && "Paremeter can't be NULL.");
     error(tree->parent && "Paremeter can't be NULL.");
     error(tree->node[FBST_LEFT] && "Paremeter can't be NULL.");
@@ -675,17 +658,13 @@ size_t get_successor_fbsearch_tree(fbsearch_tree_s const * const tree, void cons
         exit(EXIT_FAILURE);
     }
 
-    memcpy(buffer, tree->elements + (successor * tree->size), tree->size);
-    return successor;
+    return tree->elements + (successor * tree->size);
 }
 
-size_t get_predecessor_fbsearch_tree(fbsearch_tree_s const * const tree, void const * const element, void * const buffer) {
+void * get_predecessor_fbsearch_tree(fbsearch_tree_s const * const tree, void const * const element) {
     error(tree && "Parameter can't be NULL.");
     error(tree->length && "Can't get element from empty structure.");
-    error(buffer && "Parameter can't be NULL.");
     error(tree != element && "Parameters can't be equal.");
-    error(tree != buffer && "Parameters can't be equal.");
-    error(buffer != element && "Parameters can't be equal.");
     error(tree->elements && "Paremeter can't be NULL.");
     error(tree->parent && "Paremeter can't be NULL.");
     error(tree->node[FBST_LEFT] && "Paremeter can't be NULL.");
@@ -727,8 +706,7 @@ size_t get_predecessor_fbsearch_tree(fbsearch_tree_s const * const tree, void co
         exit(EXIT_FAILURE);
     }
 
-    memcpy(buffer, tree->elements + (predecessor * tree->size), tree->size);
-    return predecessor;
+    return tree->elements + (predecessor * tree->size);
 }
 
 void remove_successor_fbsearch_tree(fbsearch_tree_s * const tree, void const * const element, void * const buffer) {

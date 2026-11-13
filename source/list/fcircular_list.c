@@ -179,12 +179,10 @@ void insert_at_fcircular_list(fcircular_list_s * const list, void const * const 
     list->length++;
 }
 
-size_t get_fcircular_list(fcircular_list_s const * const list, size_t const index, void * const buffer) {
+void * get_fcircular_list(fcircular_list_s const * const list, size_t const index) {
     error(list && "Paremeter can't be NULL.");
-    error(buffer && "Paremeter can't be NULL.");
     error(list->length && "Can't get element from empty list->");
     error(index < list->length && "Paremeter can't be greater than length.");
-    error(list != buffer && "Parameters can't be equal.");
 
     valid(list->size && "Size can't be zero.");
     valid(list->max && "Maximum can't be zero.");
@@ -199,8 +197,7 @@ size_t get_fcircular_list(fcircular_list_s const * const list, size_t const inde
         current = list->next[current];
     }
 
-    memcpy(buffer, list->elements + (current * list->size), list->size);
-    return current;
+    return list->elements + (current * list->size);
 }
 
 void remove_first_fcircular_list(fcircular_list_s * const list, void const * const element, void * const buffer, compare_fn const compare, void * const ac) {

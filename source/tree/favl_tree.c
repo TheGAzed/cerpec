@@ -356,11 +356,9 @@ bool contains_favl_tree(favl_tree_s const * const tree, void const * const eleme
     return false;
 }
 
-size_t get_max_favl_tree(favl_tree_s const * const tree, void * const buffer) {
+void * get_max_favl_tree(favl_tree_s const * const tree) {
     error(tree && "Parameter can't be NULL.");
     error(tree->length && "Can't get element from empty structure.");
-    error(buffer && "Parameter can't be NULL.");
-    error(tree != buffer && "Parameters can' be equal.");
     error(tree->elements && "Paremeter can't be NULL.");
     error(tree->parent && "Paremeter can't be NULL.");
     error(tree->node[FAVLT_LEFT] && "Paremeter can't be NULL.");
@@ -383,15 +381,12 @@ size_t get_max_favl_tree(favl_tree_s const * const tree, void * const buffer) {
         maximum = i;
     }
 
-    memcpy(buffer, tree->elements + (maximum * tree->size), tree->size);
-    return maximum;
+    return tree->elements + (maximum * tree->size);
 }
 
-size_t get_min_favl_tree(favl_tree_s const * const tree, void * const buffer) {
+void * get_min_favl_tree(favl_tree_s const * const tree) {
     error(tree && "Parameter can't be NULL.");
     error(tree->length && "Can't get element from empty structure.");
-    error(buffer && "Parameter can't be NULL.");
-    error(tree != buffer && "Parameters can' be equal.");
     error(tree->elements && "Paremeter can't be NULL.");
     error(tree->parent && "Paremeter can't be NULL.");
     error(tree->node[FAVLT_LEFT] && "Paremeter can't be NULL.");
@@ -414,8 +409,7 @@ size_t get_min_favl_tree(favl_tree_s const * const tree, void * const buffer) {
         minimum = i;
     }
 
-    memcpy(buffer, tree->elements + (minimum * tree->size), tree->size);
-    return minimum;
+    return tree->elements + (minimum * tree->size);
 }
 
 void remove_max_favl_tree(favl_tree_s * const tree, void * const buffer) {
@@ -502,13 +496,10 @@ void remove_min_favl_tree(favl_tree_s * const tree, void * const buffer) {
     _favl_tree_rebalance(tree, (*minimum));
 }
 
-size_t get_floor_favl_tree(favl_tree_s const * const tree, void const * const element, void * const buffer) {
+void * get_floor_favl_tree(favl_tree_s const * const tree, void const * const element) {
     error(tree && "Parameter can't be NULL.");
     error(tree->length && "Can't get element from empty structure.");
-    error(buffer && "Parameter can't be NULL.");
     error(tree != element && "Parameters can' be equal.");
-    error(tree != buffer && "Parameters can' be equal.");
-    error(buffer != element && "Parameters can' be equal.");
     error(tree->elements && "Paremeter can't be NULL.");
     error(tree->parent && "Paremeter can't be NULL.");
     error(tree->node[FAVLT_LEFT] && "Paremeter can't be NULL.");
@@ -547,17 +538,13 @@ size_t get_floor_favl_tree(favl_tree_s const * const tree, void const * const el
         exit(EXIT_FAILURE);
     }
 
-    memcpy(buffer, tree->elements + (floor * tree->size), tree->size);
-    return floor;
+    return tree->elements + (floor * tree->size);
 }
 
-size_t get_ceil_favl_tree(favl_tree_s const * const tree, void const * const element, void * const buffer) {
+void * get_ceil_favl_tree(favl_tree_s const * const tree, void const * const element) {
     error(tree && "Parameter can't be NULL.");
     error(tree->length && "Can't get element from empty structure.");
-    error(buffer && "Parameter can't be NULL.");
     error(tree != element && "Parameters can' be equal.");
-    error(tree != buffer && "Parameters can' be equal.");
-    error(buffer != element && "Parameters can' be equal.");
     error(tree->elements && "Paremeter can't be NULL.");
     error(tree->parent && "Paremeter can't be NULL.");
     error(tree->node[FAVLT_LEFT] && "Paremeter can't be NULL.");
@@ -596,8 +583,7 @@ size_t get_ceil_favl_tree(favl_tree_s const * const tree, void const * const ele
         exit(EXIT_FAILURE);
     }
 
-    memcpy(buffer, tree->elements + (ceil * tree->size), tree->size);
-    return ceil;
+    return tree->elements + (ceil * tree->size);
 }
 
 void remove_floor_favl_tree(favl_tree_s * const tree, void const * const element, void * const buffer) {
@@ -678,13 +664,10 @@ void remove_ceil_favl_tree(favl_tree_s * const tree, void const * const element,
     _favl_tree_rebalance(tree, (*ceil));
 }
 
-size_t get_successor_favl_tree(favl_tree_s const * const tree, void const * const element, void * const buffer) {
+void * get_successor_favl_tree(favl_tree_s const * const tree, void const * const element) {
     error(tree && "Parameter can't be NULL.");
     error(tree->length && "Can't get element from empty structure.");
-    error(buffer && "Parameter can't be NULL.");
     error(tree != element && "Parameters can' be equal.");
-    error(tree != buffer && "Parameters can' be equal.");
-    error(buffer != element && "Parameters can' be equal.");
     error(tree->elements && "Paremeter can't be NULL.");
     error(tree->parent && "Paremeter can't be NULL.");
     error(tree->node[FAVLT_LEFT] && "Paremeter can't be NULL.");
@@ -726,17 +709,13 @@ size_t get_successor_favl_tree(favl_tree_s const * const tree, void const * cons
         exit(EXIT_FAILURE);
     }
 
-    memcpy(buffer, tree->elements + (successor * tree->size), tree->size);
-    return successor;
+    return tree->elements + (successor * tree->size);
 }
 
-size_t get_predecessor_favl_tree(favl_tree_s const * const tree, void const * const element, void * const buffer) {
+void * get_predecessor_favl_tree(favl_tree_s const * const tree, void const * const element) {
     error(tree && "Parameter can't be NULL.");
     error(tree->length && "Can't get element from empty structure.");
-    error(buffer && "Parameter can't be NULL.");
     error(tree != element && "Parameters can' be equal.");
-    error(tree != buffer && "Parameters can' be equal.");
-    error(buffer != element && "Parameters can' be equal.");
     error(tree->elements && "Paremeter can't be NULL.");
     error(tree->parent && "Paremeter can't be NULL.");
     error(tree->node[FAVLT_LEFT] && "Paremeter can't be NULL.");
@@ -780,8 +759,7 @@ size_t get_predecessor_favl_tree(favl_tree_s const * const tree, void const * co
         exit(EXIT_FAILURE);
     }
 
-    memcpy(buffer, tree->elements + (predecessor * tree->size), tree->size);
-    return predecessor;
+    return tree->elements + (predecessor * tree->size);
 }
 
 void remove_successor_favl_tree(favl_tree_s * const tree, void const * const element, void * const buffer) {

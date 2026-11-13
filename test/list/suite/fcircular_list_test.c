@@ -59,10 +59,9 @@ TEST COPY_01(void) {
     ASSERT_EQ(NIL, replica.empty);
 
     for (size_t i = 0; i < FCIRCULAR_LIST_CHUNK - 1; ++i) {
-        int t = 0, r = 0;
-        get_fcircular_list(&test, i, &t);
-        get_fcircular_list(&replica, i, &r);
-        ASSERT_EQ(t, r);
+        int * t = get_fcircular_list(&test, i);
+        int * r = get_fcircular_list(&replica, i);
+        ASSERT_EQ(*t, *r);
     }
 
     destroy_fcircular_list(&test, intdst, NULL);
@@ -86,10 +85,9 @@ TEST COPY_02(void) {
     ASSERT_EQ(NIL, replica.empty);
 
     for (size_t i = 0; i < FCIRCULAR_LIST_CHUNK; ++i) {
-        int t = 0, r = 0;
-        get_fcircular_list(&test, i, &t);
-        get_fcircular_list(&replica, i, &r);
-        ASSERT_EQ(t, r);
+        int * t = get_fcircular_list(&test, i);
+        int * r = get_fcircular_list(&replica, i);
+        ASSERT_EQ(*t, *r);
     }
 
     destroy_fcircular_list(&test, intdst, NULL);
@@ -153,9 +151,8 @@ TEST GET_01(void) {
     }
 
     for (int i = 0; i < FCIRCULAR_LIST_CHUNK - 1; ++i) {
-        int t = 0;
-        get_fcircular_list(&test, (size_t)i, &t);
-        ASSERT_EQ(i, t);
+        int * t = get_fcircular_list(&test, (size_t)i);
+        ASSERT_EQ(i, *t);
     }
 
     destroy_fcircular_list(&test, intdst, NULL);
@@ -171,9 +168,8 @@ TEST GET_02(void) {
     }
 
     for (int i = 0; i < FCIRCULAR_LIST_CHUNK; ++i) {
-        int t = 0;
-        get_fcircular_list(&test, (size_t)i, &t);
-        ASSERT_EQ(i, t);
+        int * t = get_fcircular_list(&test, (size_t)i);
+        ASSERT_EQ(i, *t);
     }
 
     destroy_fcircular_list(&test, intdst, NULL);
@@ -302,9 +298,8 @@ TEST SHIFT_NEXT_01(void) {
 
 
     for (int i = 0; i < FCIRCULAR_LIST_CHUNK - 1; ++i) {
-        int t = 0;
-        get_fcircular_list(&test, 0, &t);
-        ASSERT_EQ(i, t);
+        int * t = get_fcircular_list(&test, 0);
+        ASSERT_EQ(i, *t);
 
         shift_next_fcircular_list(&test, 1);
     }
@@ -323,9 +318,8 @@ TEST SHIFT_NEXT_02(void) {
 
 
     for (int i = 0; i < FCIRCULAR_LIST_CHUNK; ++i) {
-        int t = 0;
-        get_fcircular_list(&test, 0, &t);
-        ASSERT_EQ(i, t);
+        int * t = get_fcircular_list(&test, 0);
+        ASSERT_EQ(i, *t);
 
         shift_next_fcircular_list(&test, 1);
     }
@@ -350,9 +344,8 @@ TEST SPLICE_01(void) {
     splice_fcircular_list(&one, &two, one.length); // concatenate
 
     for (int i = 0; i < FCIRCULAR_LIST_CHUNK - 1; ++i) {
-        int t = 0;
-        get_fcircular_list(&one, (size_t)i, &t);
-        ASSERT_EQ(i, t);
+        int * t = get_fcircular_list(&one, (size_t)i);
+        ASSERT_EQ(i, *t);
     }
 
     destroy_fcircular_list(&one, intdst, NULL);
@@ -376,9 +369,8 @@ TEST SPLICE_02(void) {
     splice_fcircular_list(&one, &two, one.length); // concatenate
 
     for (int i = 0; i < FCIRCULAR_LIST_CHUNK; ++i) {
-        int t = 0;
-        get_fcircular_list(&one, (size_t)i, &t);
-        ASSERT_EQ(i, t);
+        int * t = get_fcircular_list(&one, (size_t)i);
+        ASSERT_EQ(i, *t);
     }
 
     destroy_fcircular_list(&one, intdst, NULL);
@@ -397,15 +389,13 @@ TEST SPLIT_01(void) {
     fcircular_list_s split = slice_fcircular_list(&test, 0, test.length / 2, test.max, test.max);
 
     for (int i = 0; i < (FCIRCULAR_LIST_CHUNK - 1) / 2; ++i) {
-        int s = 0;
-        get_fcircular_list(&split, (size_t)i, &s);
-        ASSERT_EQ(i, s);
+        int * s = get_fcircular_list(&split, (size_t)i);
+        ASSERT_EQ(i, *s);
     }
 
     for (int i = (FCIRCULAR_LIST_CHUNK - 1) / 2; i < FCIRCULAR_LIST_CHUNK - 1; ++i) {
-        int t = 0;
-        get_fcircular_list(&test, (size_t)(i) - (FCIRCULAR_LIST_CHUNK - 1) / 2, &t);
-        ASSERT_EQ(i, t);
+        int * t = get_fcircular_list(&test, (size_t)(i) - (FCIRCULAR_LIST_CHUNK - 1) / 2);
+        ASSERT_EQ(i, *t);
     }
 
     destroy_fcircular_list(&test, intdst, NULL);
@@ -424,15 +414,13 @@ TEST SPLIT_02(void) {
     fcircular_list_s split = slice_fcircular_list(&test, 0, test.length / 2, test.max, test.max);
 
     for (int i = 0; i < FCIRCULAR_LIST_CHUNK / 2; ++i) {
-        int s = 0;
-        get_fcircular_list(&split, (size_t)i, &s);
-        ASSERT_EQ(i, s);
+        int * s = get_fcircular_list(&split, (size_t)i);
+        ASSERT_EQ(i, *s);
     }
 
     for (int i = FCIRCULAR_LIST_CHUNK / 2; i < FCIRCULAR_LIST_CHUNK; ++i) {
-        int t = 0;
-        get_fcircular_list(&test, (size_t)(i) - FCIRCULAR_LIST_CHUNK / 2, &t);
-        ASSERT_EQ(i, t);
+        int * t = get_fcircular_list(&test, (size_t)(i) - FCIRCULAR_LIST_CHUNK / 2);
+        ASSERT_EQ(i, *t);
     }
 
     destroy_fcircular_list(&test, intdst, NULL);
@@ -450,15 +438,13 @@ TEST EXTRACT_01(void) {
 
     fcircular_list_s extract = extract_fcircular_list(&test, intfilodd, NULL, test.max, test.max);
     for (int i = 0; i < FCIRCULAR_LIST_CHUNK - 1; i += 2) {
-        int s = 0;
-        get_fcircular_list(&test, (size_t)(i) / 2, &s);
-        ASSERT_EQ(i, s);
+        int * s = get_fcircular_list(&test, (size_t)(i) / 2);
+        ASSERT_EQ(i, *s);
     }
 
     for (int i = 1; i < FCIRCULAR_LIST_CHUNK - 1; i += 2) {
-        int e = 0;
-        get_fcircular_list(&extract, (size_t)(i) / 2, &e);
-        ASSERT_EQ(i, e);
+        int * e = get_fcircular_list(&extract, (size_t)(i) / 2);
+        ASSERT_EQ(i, *e);
     }
 
     destroy_fcircular_list(&test, intdst, NULL);
@@ -476,15 +462,13 @@ TEST EXTRACT_02(void) {
 
     fcircular_list_s extract = extract_fcircular_list(&test, intfilodd, NULL, test.max, test.max);
     for (int i = 0; i < FCIRCULAR_LIST_CHUNK; i += 2) {
-        int s = 0;
-        get_fcircular_list(&test, (size_t)(i) / 2, &s);
-        ASSERT_EQ(i, s);
+        int * s = get_fcircular_list(&test, (size_t)(i) / 2);
+        ASSERT_EQ(i, *s);
     }
 
     for (int i = 1; i < FCIRCULAR_LIST_CHUNK; i += 2) {
-        int e = 0;
-        get_fcircular_list(&extract, (size_t)(i) / 2, &e);
-        ASSERT_EQ(i, e);
+        int * e = get_fcircular_list(&extract, (size_t)(i) / 2);
+        ASSERT_EQ(i, *e);
     }
 
     destroy_fcircular_list(&test, intdst, NULL);
@@ -504,9 +488,8 @@ TEST MAP_01(void) {
     each_fcircular_list(&test, intincrement, &value);
 
     for (int i = 0; i < FCIRCULAR_LIST_CHUNK - 1; ++i) {
-        int a = 0;
-        get_fcircular_list(&test, (size_t)i, &a);
-        ASSERT_EQ(i + value, a);
+        int * a = get_fcircular_list(&test, (size_t)i);
+        ASSERT_EQ(i + value, *a);
     }
 
     destroy_fcircular_list(&test, intdst, NULL);
@@ -525,9 +508,8 @@ TEST MAP_02(void) {
     each_fcircular_list(&test, intincrement, &value);
 
     for (int i = 0; i < FCIRCULAR_LIST_CHUNK; ++i) {
-        int a = 0;
-        get_fcircular_list(&test, (size_t)i, &a);
-        ASSERT_EQ(i + value, a);
+        int * a = get_fcircular_list(&test, (size_t)i);
+        ASSERT_EQ(i + value, *a);
     }
 
     destroy_fcircular_list(&test, intdst, NULL);
@@ -545,9 +527,8 @@ TEST APPLY_01(void) {
     apply_fcircular_list(&test, intqsort, NULL);
 
     for (int i = 0; i < FCIRCULAR_LIST_CHUNK - 1; ++i) {
-        int a = 0;
-        get_fcircular_list(&test, (size_t)i, &a);
-        ASSERT_EQ(i, a);
+        int * a = get_fcircular_list(&test, (size_t)i);
+        ASSERT_EQ(i, *a);
     }
 
     destroy_fcircular_list(&test, intdst, NULL);
@@ -565,9 +546,8 @@ TEST APPLY_02(void) {
     apply_fcircular_list(&test, intqsort, NULL);
 
     for (int i = 0; i < FCIRCULAR_LIST_CHUNK; ++i) {
-        int a = 0;
-        get_fcircular_list(&test, (size_t)i, &a);
-        ASSERT_EQ(i, a);
+        int * a = get_fcircular_list(&test, (size_t)i);
+        ASSERT_EQ(i, *a);
     }
 
     destroy_fcircular_list(&test, intdst, NULL);
@@ -586,9 +566,8 @@ TEST APPLY_03(void) {
     apply_fcircular_list(&test, intqsort, NULL);
 
     for (int i = 0; i < FCIRCULAR_LIST_CHUNK - 1; ++i) {
-        int a = 0;
-        get_fcircular_list(&test, (size_t)i, &a);
-        ASSERT_EQ(i, a);
+        int * a = get_fcircular_list(&test, (size_t)i);
+        ASSERT_EQ(i, *a);
     }
 
     destroy_fcircular_list(&test, intdst, NULL);
@@ -607,9 +586,8 @@ TEST APPLY_04(void) {
     apply_fcircular_list(&test, intqsort, NULL);
 
     for (int i = 0; i < FCIRCULAR_LIST_CHUNK; ++i) {
-        int a = 0;
-        get_fcircular_list(&test, (size_t)i, &a);
-        ASSERT_EQ(i, a);
+        int * a = get_fcircular_list(&test, (size_t)i);
+        ASSERT_EQ(i, *a);
     }
 
     destroy_fcircular_list(&test, intdst, NULL);

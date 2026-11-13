@@ -613,7 +613,7 @@ TEST INSERT_VERTEX_03(void) {
 TEST REMOVE_VERTEX_01(void) {
     iam_graph_s graph = create_iam_graph(sizeof(int), sizeof(int));
 
-    for (int i = 0; i < 1 - 1; ++i) {
+    for (int i = 0; i < IAM_GRAPH_CHUNK - 1; ++i) {
         insert_vertex_iam_graph(&graph, &i);
     }
 
@@ -783,9 +783,8 @@ TEST GET_VERTEX_01(void) {
     }
 
     for (int i = 0; i < IAM_GRAPH_CHUNK - 1; ++i) {
-        int got = -1;
-        get_vertex_iam_graph(&graph, (size_t)i, &got);
-        ASSERT_EQ(i, got);
+        int * got = get_vertex_iam_graph(&graph, (size_t)i);
+        ASSERT_EQ(i, *got);
     }
 
     destroy_iam_graph(&graph, intdst, NULL, intdst, NULL);
@@ -801,9 +800,8 @@ TEST GET_VERTEX_02(void) {
     }
 
     for (int i = 0; i < IAM_GRAPH_CHUNK; ++i) {
-        int got = -1;
-        get_vertex_iam_graph(&graph, (size_t)i, &got);
-        ASSERT_EQ(i, got);
+        int * got = get_vertex_iam_graph(&graph, (size_t)i);
+        ASSERT_EQ(i, *got);
     }
 
     destroy_iam_graph(&graph, intdst, NULL, intdst, NULL);
@@ -819,9 +817,8 @@ TEST GET_VERTEX_03(void) {
     }
 
     for (int i = 0; i < IAM_GRAPH_CHUNK + 1; ++i) {
-        int got = -1;
-        get_vertex_iam_graph(&graph, (size_t)i, &got);
-        ASSERT_EQ(i, got);
+        int * got = get_vertex_iam_graph(&graph, (size_t)i);
+        ASSERT_EQ(i, *got);
     }
 
     destroy_iam_graph(&graph, intdst, NULL, intdst, NULL);
@@ -836,9 +833,8 @@ TEST GET_VERTEX_04(void) {
         insert_vertex_iam_graph(&graph, &i);
     }
 
-    int got = -1;
-    get_vertex_iam_graph(&graph, graph.edge_length / 2, &got);
-    ASSERT_EQ((int)(graph.edge_length / 2), got);
+    int * got = get_vertex_iam_graph(&graph, graph.edge_length / 2);
+    ASSERT_EQ((int)(graph.edge_length / 2), *got);
 
     destroy_iam_graph(&graph, intdst, NULL, intdst, NULL);
 
@@ -852,9 +848,8 @@ TEST GET_VERTEX_05(void) {
         insert_vertex_iam_graph(&graph, &i);
     }
 
-    int got = -1;
-    get_vertex_iam_graph(&graph, graph.edge_length / 2, &got);
-    ASSERT_EQ((int)(graph.edge_length / 2), got);
+    int * got = get_vertex_iam_graph(&graph, graph.edge_length / 2);
+    ASSERT_EQ((int)(graph.edge_length / 2), *got);
 
     destroy_iam_graph(&graph, intdst, NULL, intdst, NULL);
 
@@ -868,9 +863,8 @@ TEST GET_VERTEX_06(void) {
         insert_vertex_iam_graph(&graph, &i);
     }
 
-    int got = -1;
-    get_vertex_iam_graph(&graph, graph.edge_length / 2, &got);
-    ASSERT_EQ((int)(graph.edge_length / 2), got);
+    int * got = get_vertex_iam_graph(&graph, graph.edge_length / 2);
+    ASSERT_EQ((int)(graph.edge_length / 2), *got);
 
     destroy_iam_graph(&graph, intdst, NULL, intdst, NULL);
 

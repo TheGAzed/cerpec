@@ -64,9 +64,8 @@ void insert_at_istraight_list(istraight_list_s * const list, void const * const 
 /// @brief Gets the element at index without removing it from the structure.
 /// @param list Structure to get element from.
 /// @param index Index to get element at.
-/// @param buffer Element buffer to save gotten element.
-/// @return Array index of retrieved element in structure.
-size_t get_istraight_list(istraight_list_s const * const list, size_t const index, void * const buffer);
+/// @return Pointer to retrieved element in structure.
+void * get_istraight_list(istraight_list_s const * const list, size_t const index);
 
 /// @brief Removes first element equal to parameter one, based on compare function pointer.
 /// @param list Structure to remove element from.

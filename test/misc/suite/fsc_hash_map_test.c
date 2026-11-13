@@ -74,9 +74,8 @@ TEST COPY_01(void) {
     for (int i = 0; i < FHASH_TABLE_CHUNK - 1; ++i) {
         ASSERT(contains_key_fsc_hash_map(&replica, &i));
 
-        int value = -1;
-        get_value_fsc_hash_map(&replica, &i, &value);
-        ASSERT_EQ(i, value);
+        int * value = get_value_fsc_hash_map(&replica, &i);
+        ASSERT_EQ(i, *value);
     }
 
     destroy_fsc_hash_map(&replica, intdst, NULL, intdst, NULL);
@@ -107,9 +106,8 @@ TEST COPY_02(void) {
     for (int i = 0; i < FHASH_TABLE_CHUNK; ++i) {
         ASSERT(contains_key_fsc_hash_map(&replica, &i));
 
-        int value = -1;
-        get_value_fsc_hash_map(&replica, &i, &value);
-        ASSERT_EQ(i, value);
+        int * value = get_value_fsc_hash_map(&replica, &i);
+        ASSERT_EQ(i, *value);
     }
 
     destroy_fsc_hash_map(&replica, intdst, NULL, intdst, NULL);
@@ -229,9 +227,8 @@ TEST GET_VALUE_01(void) {
     }
 
     for (int i = 0; i < FHASH_TABLE_CHUNK - 1; ++i) {
-        int a = -1;
-        get_value_fsc_hash_map(&table, &i, &a);
-        ASSERT_EQ(i, a);
+        int * a = get_value_fsc_hash_map(&table, &i);
+        ASSERT_EQ(i, *a);
     }
 
     destroy_fsc_hash_map(&table, intdst, NULL, intdst, NULL);
@@ -248,9 +245,8 @@ TEST GET_VALUE_02(void) {
     }
 
     for (int i = 0; i < FHASH_TABLE_CHUNK; ++i) {
-        int a = -1;
-        get_value_fsc_hash_map(&table, &i, &a);
-        ASSERT_EQ(i, a);
+        int * a = get_value_fsc_hash_map(&table, &i);
+        ASSERT_EQ(i, *a);
     }
 
     destroy_fsc_hash_map(&table, intdst, NULL, intdst, NULL);
@@ -271,9 +267,8 @@ TEST SET_VALUE_01(void) {
     set_fsc_hash_map(&table, &key, &value, &a);
 
     ASSERT_EQ((FHASH_TABLE_CHUNK - 1) / 2, a);
-    int b = -1;
-    get_value_fsc_hash_map(&table, &key, &b);
-    ASSERT_EQ(value, b);
+    int * b = get_value_fsc_hash_map(&table, &key);
+    ASSERT_EQ(value, *b);
 
     destroy_fsc_hash_map(&table, intdst, NULL, intdst, NULL);
 
@@ -293,9 +288,8 @@ TEST SET_VALUE_02(void) {
     set_fsc_hash_map(&table, &key, &value, &a);
 
     ASSERT_EQ((FHASH_TABLE_CHUNK) / 2, a);
-    int b = -1;
-    get_value_fsc_hash_map(&table, &key, &b);
-    ASSERT_EQ(value, b);
+    int * b = get_value_fsc_hash_map(&table, &key);
+    ASSERT_EQ(value, *b);
 
     destroy_fsc_hash_map(&table, intdst, NULL, intdst, NULL);
 

@@ -187,12 +187,12 @@ TEST GET_MAX_01(void) {
     }
 
     for (int i = 0; i < FBSEARCH_TREE_CHUNK - 1; ++i) {
-        int a = 0, b = 0;
+        int b = 0;
+        int * a = get_max_fbsearch_tree(&test);
+        int c = *a;
+        remove_fbsearch_tree(&test, a, &b);
 
-        get_max_fbsearch_tree(&test, &a);
-        remove_fbsearch_tree(&test, &a, &b);
-
-        ASSERT_EQ(b, a);
+        ASSERT_EQ(b, c);
     }
 
     destroy_fbsearch_tree(&test, intdst, NULL);
@@ -208,12 +208,12 @@ TEST GET_MAX_02(void) {
     }
 
     for (int i = 0; i < FBSEARCH_TREE_CHUNK; ++i) {
-        int a = 0, b = 0;
+        int b = 0;
+        int * a = get_max_fbsearch_tree(&test);
+        int c = *a;
+        remove_fbsearch_tree(&test, a, &b);
 
-        get_max_fbsearch_tree(&test, &a);
-        remove_fbsearch_tree(&test, &a, &b);
-
-        ASSERT_EQ(b, a);
+        ASSERT_EQ(b, c);
     }
 
     destroy_fbsearch_tree(&test, intdst, NULL);
@@ -229,12 +229,12 @@ TEST GET_MIN_01(void) {
     }
 
     for (int i = 0; i < FBSEARCH_TREE_CHUNK - 1; ++i) {
-        int a = 0, b = 0;
+        int b = 0;
+        int * a = get_min_fbsearch_tree(&test);
+        int c = *a;
+        remove_fbsearch_tree(&test, a, &b);
 
-        get_min_fbsearch_tree(&test, &a);
-        remove_fbsearch_tree(&test, &a, &b);
-
-        ASSERT_EQ(b, a);
+        ASSERT_EQ(b, c);
     }
 
     destroy_fbsearch_tree(&test, intdst, NULL);
@@ -250,12 +250,12 @@ TEST GET_MIN_02(void) {
     }
 
     for (int i = 0; i < FBSEARCH_TREE_CHUNK; ++i) {
-        int a = 0, b = 0;
+        int b = 0;
+        int * a = get_min_fbsearch_tree(&test);
+        int c = *a;
+        remove_fbsearch_tree(&test, a, &b);
 
-        get_min_fbsearch_tree(&test, &a);
-        remove_fbsearch_tree(&test, &a, &b);
-
-        ASSERT_EQ(b, a);
+        ASSERT_EQ(b, c);
     }
 
     destroy_fbsearch_tree(&test, intdst, NULL);
@@ -345,10 +345,8 @@ TEST GET_FLOOR_01(void) {
     int buf = 0;
     remove_fbsearch_tree(&tree, &a, &buf);
 
-    int floor = 0;
-    get_floor_fbsearch_tree(&tree, &a, &floor);
-
-    ASSERT_EQ(a - 1, floor);
+    int * floor = get_floor_fbsearch_tree(&tree, &a);
+    ASSERT_EQ(a - 1, *floor);
 
     destroy_fbsearch_tree(&tree, intdst, NULL);
 
@@ -365,10 +363,8 @@ TEST GET_FLOOR_02(void) {
     int buf = 0;
     remove_fbsearch_tree(&tree, &a, &buf);
 
-    int floor = 0;
-    get_floor_fbsearch_tree(&tree, &a, &floor);
-
-    ASSERT_EQ(a - 1, floor);
+    int * floor = get_floor_fbsearch_tree(&tree, &a);
+    ASSERT_EQ(a - 1, *floor);
 
     destroy_fbsearch_tree(&tree, intdst, NULL);
 
@@ -385,10 +381,8 @@ TEST GET_CEIL_01(void) {
     int buf = 0;
     remove_fbsearch_tree(&tree, &a, &buf);
 
-    int ceil = 0;
-    get_ceil_fbsearch_tree(&tree, &a, &ceil);
-
-    ASSERT_EQ(a + 1, ceil);
+    int * ceil = get_ceil_fbsearch_tree(&tree, &a);
+    ASSERT_EQ(a + 1, *ceil);
 
     destroy_fbsearch_tree(&tree, intdst, NULL);
 
@@ -405,10 +399,8 @@ TEST GET_CEIL_02(void) {
     int buf = 0;
     remove_fbsearch_tree(&tree, &a, &buf);
 
-    int ceil = 0;
-    get_ceil_fbsearch_tree(&tree, &a, &ceil);
-
-    ASSERT_EQ(a + 1, ceil);
+    int * ceil = get_ceil_fbsearch_tree(&tree, &a);
+    ASSERT_EQ(a + 1, *ceil);
 
     destroy_fbsearch_tree(&tree, intdst, NULL);
 
@@ -511,9 +503,9 @@ TEST GET_SUCCESSOR_01(void) {
     }
 
     for (int i = 0; i < FBSEARCH_TREE_CHUNK - 1; ++i) {
-        int a = i - 1, b = 0;
-        get_successor_fbsearch_tree(&tree, &a, &b);
-        ASSERT_EQ(i, b);
+        int a = i - 1;
+        int * b = get_successor_fbsearch_tree(&tree, &a);
+        ASSERT_EQ(i, *b);
     }
 
     destroy_fbsearch_tree(&tree, intdst, NULL);
@@ -529,9 +521,9 @@ TEST GET_SUCCESSOR_02(void) {
     }
 
     for (int i = 0; i < FBSEARCH_TREE_CHUNK; ++i) {
-        int a = i - 1, b = 0;
-        get_successor_fbsearch_tree(&tree, &a, &b);
-        ASSERT_EQ(i, b);
+        int a = i - 1;
+        int * b = get_successor_fbsearch_tree(&tree, &a);
+        ASSERT_EQ(i, *b);
     }
 
     destroy_fbsearch_tree(&tree, intdst, NULL);
@@ -547,9 +539,9 @@ TEST GET_PREDECESSOR_01(void) {
     }
 
     for (int i = 0; i < FBSEARCH_TREE_CHUNK - 1; ++i) {
-        int a = FBSEARCH_TREE_CHUNK - 1 - i, b = 0;
-        get_predecessor_fbsearch_tree(&tree, &a, &b);
-        ASSERT_EQ(a - 1, b);
+        int a = FBSEARCH_TREE_CHUNK - 1 - i;
+        int * b = get_predecessor_fbsearch_tree(&tree, &a);
+        ASSERT_EQ(a - 1, *b);
     }
 
     destroy_fbsearch_tree(&tree, intdst, NULL);
@@ -565,9 +557,9 @@ TEST GET_PREDECESSOR_02(void) {
     }
 
     for (int i = 0; i < FBSEARCH_TREE_CHUNK; ++i) {
-        int a = FBSEARCH_TREE_CHUNK - i, b = 0;
-        get_predecessor_fbsearch_tree(&tree, &a, &b);
-        ASSERT_EQ(a - 1, b);
+        int a = FBSEARCH_TREE_CHUNK - i;
+        int * b = get_predecessor_fbsearch_tree(&tree, &a);
+        ASSERT_EQ(a - 1, *b);
     }
 
     destroy_fbsearch_tree(&tree, intdst, NULL);

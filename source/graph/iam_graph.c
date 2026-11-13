@@ -481,7 +481,17 @@ size_t remove_vertex_iam_graph(iam_graph_s * const graph, size_t const index, vo
     return graph->vertex_length;
 }
 
-void get_vertex_iam_graph(iam_graph_s const * const graph, size_t const index, void * const buffer) {
+void * get_vertex_iam_graph(iam_graph_s const * const graph, size_t const index) {
+    error(graph && "Parameter can't be NULL.");
+
+    valid(graph->edge_size && "Edge size can't be zero.");
+    valid(graph->vertex_size && "Edge size can't be zero.");
+    valid(graph->allocator && "Allocator can't be NULL.");
+
+    return graph->vertices + (index * graph->vertex_size);
+}
+
+void get_clone_vertex_iam_graph(iam_graph_s const * const graph, size_t const index, void * const buffer) {
     error(graph && "Parameter can't be NULL.");
 
     valid(graph->edge_size && "Edge size can't be zero.");
@@ -489,6 +499,16 @@ void get_vertex_iam_graph(iam_graph_s const * const graph, size_t const index, v
     valid(graph->allocator && "Allocator can't be NULL.");
 
     memcpy(buffer, graph->vertices + (index * graph->vertex_size), graph->vertex_size);
+}
+
+void * get_reference_vertex_iam_graph(iam_graph_s const * const graph, size_t const index) {
+    error(graph && "Parameter can't be NULL.");
+
+    valid(graph->edge_size && "Edge size can't be zero.");
+    valid(graph->vertex_size && "Edge size can't be zero.");
+    valid(graph->allocator && "Allocator can't be NULL.");
+
+    return graph->vertices + (index * graph->vertex_size);
 }
 
 void insert_edge_iam_graph(iam_graph_s * const graph, size_t const index_one, size_t const index_two, void const * const weight) {
@@ -579,7 +599,25 @@ bool contains_edge_iam_graph(iam_graph_s const * const graph, size_t const index
     return (minimum != maximum) && (IAM_GRAPH_SPECIAL != dense_index);
 }
 
-size_t get_edge_iam_graph(iam_graph_s const * const graph, size_t const index_one, size_t const index_two, void * const buffer) {
+void * get_edge_iam_graph(iam_graph_s const * const graph, size_t const index_one, size_t const index_two) {
+    error(graph && "Parameter can't be NULL.");
+
+    valid(graph->edge_size && "Edge size can't be zero.");
+    valid(graph->vertex_size && "Edge size can't be zero.");
+    valid(graph->allocator && "Allocator can't be NULL.");
+
+    size_t const minimum = index_one < index_two ? index_one : index_two;
+    size_t const maximum = index_one >= index_two ? index_one : index_two;
+
+    size_t const start_row = (maximum * (maximum - 1)) / 2;
+
+    size_t const dense_index = graph->sparse[start_row + minimum];
+    error(IAM_GRAPH_SPECIAL != dense_index);
+
+    return graph->edges + (dense_index * graph->edge_size);
+}
+
+void get_clone_edge_iam_graph(iam_graph_s const * const graph, size_t const index_one, size_t const index_two, void * const buffer) {
     error(graph && "Parameter can't be NULL.");
 
     valid(graph->edge_size && "Edge size can't be zero.");
@@ -595,7 +633,24 @@ size_t get_edge_iam_graph(iam_graph_s const * const graph, size_t const index_on
     error(IAM_GRAPH_SPECIAL != dense_index);
 
     memcpy(buffer, graph->edges + (dense_index * graph->edge_size), graph->edge_size);
-    return dense_index;
+}
+
+void * get_reference_edge_iam_graph(iam_graph_s const * const graph, size_t const index_one, size_t const index_two) {
+    error(graph && "Parameter can't be NULL.");
+
+    valid(graph->edge_size && "Edge size can't be zero.");
+    valid(graph->vertex_size && "Edge size can't be zero.");
+    valid(graph->allocator && "Allocator can't be NULL.");
+
+    size_t const minimum = index_one < index_two ? index_one : index_two;
+    size_t const maximum = index_one >= index_two ? index_one : index_two;
+
+    size_t const start_row = (maximum * (maximum - 1)) / 2;
+
+    size_t const dense_index = graph->sparse[start_row + minimum];
+    error(IAM_GRAPH_SPECIAL != dense_index);
+
+    return graph->edges + (dense_index * graph->edge_size);
 }
 
 size_t degree_iam_graph(iam_graph_s const * const graph, size_t const index) {

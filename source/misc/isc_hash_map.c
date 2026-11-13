@@ -296,15 +296,11 @@ bool contains_key_isc_hash_map(isc_hash_map_s const * const map, void const * co
     return false;
 }
 
-size_t get_value_isc_hash_map(isc_hash_map_s const * const map, void const * const key, void * const value_buffer) {
+void * get_value_isc_hash_map(isc_hash_map_s const * const map, void const * const key) {
     error(map && "Parameter can't be NULL.");
     error(key && "Parameter can't be NULL.");
-    error(value_buffer && "Parameter can't be NULL.");
-    error(key != value_buffer && "Parameters can't be the same.");
     error(map->length && "Structure is empty.");
     error(map != key && "Parameters can't be equal.");
-    error(map != value_buffer && "Parameters can't be equal.");
-    error(value_buffer != key && "Parameters can't be equal.");
 
     valid(map->hash_key && "Hash function can't be NULL.");
     valid(map->key_size && "Key size can't be zero.");
@@ -320,8 +316,8 @@ size_t get_value_isc_hash_map(isc_hash_map_s const * const map, void const * con
     for (size_t n = map->head[index]; NIL != n; n = map->next[n]) {
         char const * current_key = map->keys + (n * map->key_size);
         if (hash == map->hashes[n] && !map->compare_key(key, current_key, map->ack)) {
-            memcpy(value_buffer, map->values + (n * map->value_size), map->value_size); // copy retrieved element into buffer
-            return n; // return to avoid error and termination at the end of function if key wasn't found
+            // return to avoid error and termination at the end of function if key wasn't found
+            return map->values + (n * map->value_size);
         }
     }
 

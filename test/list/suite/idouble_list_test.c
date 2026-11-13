@@ -56,10 +56,9 @@ TEST COPY_01(void) {
     ASSERT_EQ(test.length, replica.length);
 
     for (size_t i = 0; i < IDOUBLE_LIST_CHUNK - 1; ++i) {
-        int t = 0, r = 0;
-        get_idouble_list(&test, i, &t);
-        get_idouble_list(&replica, i, &r);
-        ASSERT_EQ(t, r);
+        int * t = get_idouble_list(&test, i);
+        int * r = get_idouble_list(&replica, i);
+        ASSERT_EQ(*t, *r);
     }
 
     destroy_idouble_list(&test, intdst, NULL);
@@ -82,10 +81,9 @@ TEST COPY_02(void) {
     ASSERT_EQ(test.length, replica.length);
 
     for (size_t i = 0; i < IDOUBLE_LIST_CHUNK; ++i) {
-        int t = 0, r = 0;
-        get_idouble_list(&test, i, &t);
-        get_idouble_list(&replica, i, &r);
-        ASSERT_EQ(t, r);
+        int * t = get_idouble_list(&test, i);
+        int * r = get_idouble_list(&replica, i);
+        ASSERT_EQ(*t, *r);
     }
 
     destroy_idouble_list(&test, intdst, NULL);
@@ -108,10 +106,9 @@ TEST COPY_03(void) {
     ASSERT_EQ(test.length, replica.length);
 
     for (size_t i = 0; i < IDOUBLE_LIST_CHUNK + 1; ++i) {
-        int t = 0, r = 0;
-        get_idouble_list(&test, i, &t);
-        get_idouble_list(&replica, i, &r);
-        ASSERT_EQ(t, r);
+        int * t = get_idouble_list(&test, i);
+        int * r = get_idouble_list(&replica, i);
+        ASSERT_EQ(*t, *r);
     }
 
     destroy_idouble_list(&test, intdst, NULL);
@@ -187,9 +184,8 @@ TEST GET_01(void) {
     }
 
     for (int i = 0; i < IDOUBLE_LIST_CHUNK - 1; ++i) {
-        int t = 0;
-        get_idouble_list(&test, (size_t)i, &t);
-        ASSERT_EQ(i, t);
+        int * t = get_idouble_list(&test, (size_t)i);
+        ASSERT_EQ(i, *t);
     }
 
     destroy_idouble_list(&test, intdst, NULL);
@@ -205,9 +201,8 @@ TEST GET_02(void) {
     }
 
     for (int i = 0; i < IDOUBLE_LIST_CHUNK; ++i) {
-        int t = 0;
-        get_idouble_list(&test, (size_t)i, &t);
-        ASSERT_EQ(i, t);
+        int * t = get_idouble_list(&test, (size_t)i);
+        ASSERT_EQ(i, *t);
     }
 
     destroy_idouble_list(&test, intdst, NULL);
@@ -223,9 +218,8 @@ TEST GET_03(void) {
     }
 
     for (int i = 0; i < IDOUBLE_LIST_CHUNK + 1; ++i) {
-        int t = 0;
-        get_idouble_list(&test, (size_t)i, &t);
-        ASSERT_EQ(i, t);
+        int * t = get_idouble_list(&test, (size_t)i);
+        ASSERT_EQ(i, *t);
     }
 
     destroy_idouble_list(&test, intdst, NULL);
@@ -410,9 +404,8 @@ TEST SHIFT_NEXT_01(void) {
 
 
     for (int i = 0; i < IDOUBLE_LIST_CHUNK - 1; ++i) {
-        int t = 0;
-        get_idouble_list(&test, 0, &t);
-        ASSERT_EQ(i, t);
+        int * t = get_idouble_list(&test, 0);
+        ASSERT_EQ(i, *t);
 
         shift_next_idouble_list(&test, 1);
     }
@@ -431,9 +424,8 @@ TEST SHIFT_NEXT_02(void) {
 
 
     for (int i = 0; i < IDOUBLE_LIST_CHUNK; ++i) {
-        int t = 0;
-        get_idouble_list(&test, 0, &t);
-        ASSERT_EQ(i, t);
+        int * t = get_idouble_list(&test, 0);
+        ASSERT_EQ(i, *t);
 
         shift_next_idouble_list(&test, 1);
     }
@@ -452,9 +444,8 @@ TEST SHIFT_NEXT_03(void) {
 
 
     for (int i = 0; i < IDOUBLE_LIST_CHUNK + 1; ++i) {
-        int t = 0;
-        get_idouble_list(&test, 0, &t);
-        ASSERT_EQ(i, t);
+        int * t = get_idouble_list(&test, 0);
+        ASSERT_EQ(i, *t);
 
         shift_next_idouble_list(&test, 1);
     }
@@ -475,9 +466,8 @@ TEST SHIFT_PREV_01(void) {
     for (int i = 0; i < IDOUBLE_LIST_CHUNK - 1; ++i) {
         shift_prev_idouble_list(&test, 1);
 
-        int t = 0;
-        get_idouble_list(&test, 0, &t);
-        ASSERT_EQ(IDOUBLE_LIST_CHUNK - 1 - 1 - i, t);
+        int * t = get_idouble_list(&test, 0);
+        ASSERT_EQ(IDOUBLE_LIST_CHUNK - 1 - 1 - i, *t);
     }
 
     destroy_idouble_list(&test, intdst, NULL);
@@ -496,9 +486,8 @@ TEST SHIFT_PREV_02(void) {
     for (int i = 0; i < IDOUBLE_LIST_CHUNK; ++i) {
         shift_prev_idouble_list(&test, 1);
 
-        int t = 0;
-        get_idouble_list(&test, 0, &t);
-        ASSERT_EQ(IDOUBLE_LIST_CHUNK - 1 - i, t);
+        int * t = get_idouble_list(&test, 0);
+        ASSERT_EQ(IDOUBLE_LIST_CHUNK - 1 - i, *t);
     }
 
     destroy_idouble_list(&test, intdst, NULL);
@@ -517,9 +506,8 @@ TEST SHIFT_PREV_03(void) {
     for (int i = 0; i < IDOUBLE_LIST_CHUNK + 1; ++i) {
         shift_prev_idouble_list(&test, 1);
 
-        int t = 0;
-        get_idouble_list(&test, 0, &t);
-        ASSERT_EQ(IDOUBLE_LIST_CHUNK + 1 - 1 - i, t);
+        int * t = get_idouble_list(&test, 0);
+        ASSERT_EQ(IDOUBLE_LIST_CHUNK + 1 - 1 - i, *t);
     }
 
     destroy_idouble_list(&test, intdst, NULL);
@@ -542,9 +530,8 @@ TEST SPLICE_01(void) {
     splice_idouble_list(&one, &two, one.length); // concatenate
 
     for (int i = 0; i < IDOUBLE_LIST_CHUNK - 1; ++i) {
-        int t = 0;
-        get_idouble_list(&one, (size_t)i, &t);
-        ASSERT_EQ(i, t);
+        int * t = get_idouble_list(&one, (size_t)i);
+        ASSERT_EQ(i, *t);
     }
 
     destroy_idouble_list(&one, intdst, NULL);
@@ -568,9 +555,8 @@ TEST SPLICE_02(void) {
     splice_idouble_list(&one, &two, one.length); // concatenate
 
     for (int i = 0; i < IDOUBLE_LIST_CHUNK; ++i) {
-        int t = 0;
-        get_idouble_list(&one, (size_t)i, &t);
-        ASSERT_EQ(i, t);
+        int * t = get_idouble_list(&one, (size_t)i);
+        ASSERT_EQ(i, *t);
     }
 
     destroy_idouble_list(&one, intdst, NULL);
@@ -594,9 +580,8 @@ TEST SPLICE_03(void) {
     splice_idouble_list(&one, &two, one.length); // concatenate
 
     for (int i = 0; i < IDOUBLE_LIST_CHUNK + 1; ++i) {
-        int t = 0;
-        get_idouble_list(&one, (size_t)i, &t);
-        ASSERT_EQ(i, t);
+        int * t = get_idouble_list(&one, (size_t)i);
+        ASSERT_EQ(i, *t);
     }
 
     destroy_idouble_list(&one, intdst, NULL);
@@ -615,15 +600,13 @@ TEST SPLIT_01(void) {
     idouble_list_s split = slice_idouble_list(&test, 0, test.length / 2);
 
     for (int i = 0; i < (IDOUBLE_LIST_CHUNK - 1) / 2; ++i) {
-        int s = 0;
-        get_idouble_list(&split, (size_t)i, &s);
-        ASSERT_EQ(i, s);
+        int * s = get_idouble_list(&split, (size_t)i);
+        ASSERT_EQ(i, *s);
     }
 
     for (int i = (IDOUBLE_LIST_CHUNK - 1) / 2; i < IDOUBLE_LIST_CHUNK - 1; ++i) {
-        int t = 0;
-        get_idouble_list(&test, (size_t)(i) - (IDOUBLE_LIST_CHUNK - 1) / 2, &t);
-        ASSERT_EQ(i, t);
+        int * t = get_idouble_list(&test, (size_t)(i) - (IDOUBLE_LIST_CHUNK - 1) / 2);
+        ASSERT_EQ(i, *t);
     }
 
     destroy_idouble_list(&test, intdst, NULL);
@@ -642,15 +625,13 @@ TEST SPLIT_02(void) {
     idouble_list_s split = slice_idouble_list(&test, 0, test.length / 2);
 
     for (int i = 0; i < IDOUBLE_LIST_CHUNK / 2; ++i) {
-        int s = 0;
-        get_idouble_list(&split, (size_t)i, &s);
-        ASSERT_EQ(i, s);
+        int * s = get_idouble_list(&split, (size_t)i);
+        ASSERT_EQ(i, *s);
     }
 
     for (int i = IDOUBLE_LIST_CHUNK / 2; i < IDOUBLE_LIST_CHUNK; ++i) {
-        int t = 0;
-        get_idouble_list(&test, (size_t)(i) - IDOUBLE_LIST_CHUNK / 2, &t);
-        ASSERT_EQ(i, t);
+        int * t = get_idouble_list(&test, (size_t)(i) - IDOUBLE_LIST_CHUNK / 2);
+        ASSERT_EQ(i, *t);
     }
 
     destroy_idouble_list(&test, intdst, NULL);
@@ -669,15 +650,13 @@ TEST SPLIT_03(void) {
     idouble_list_s split = slice_idouble_list(&test, 0, test.length / 2);
 
     for (int i = 0; i < (IDOUBLE_LIST_CHUNK + 1) / 2; ++i) {
-        int s = 0;
-        get_idouble_list(&split, (size_t)i, &s);
-        ASSERT_EQ(i, s);
+        int * s = get_idouble_list(&split, (size_t)i);
+        ASSERT_EQ(i, *s);
     }
 
     for (int i = (IDOUBLE_LIST_CHUNK + 1) / 2; i < IDOUBLE_LIST_CHUNK + 1; ++i) {
-        int t = 0;
-        get_idouble_list(&test, (size_t)(i) - (IDOUBLE_LIST_CHUNK + 1) / 2, &t);
-        ASSERT_EQ(i, t);
+        int * t = get_idouble_list(&test, (size_t)(i) - (IDOUBLE_LIST_CHUNK + 1) / 2);
+        ASSERT_EQ(i, *t);
     }
 
     destroy_idouble_list(&test, intdst, NULL);
@@ -697,22 +676,21 @@ TEST SPLIT_04(void) {
     idouble_list_s split = slice_idouble_list(&test, 4, 1);
 
     // test list assert
-    int got = -1;
-    get_idouble_list(&test, 0, &got);
-    ASSERT_EQ(0, got);
+    int * got = get_idouble_list(&test, 0);
+    ASSERT_EQ(0, *got);
 
-    get_idouble_list(&test, 1, &got);
-    ASSERT_EQ(1, got);
+    got = get_idouble_list(&test, 1);
+    ASSERT_EQ(1, *got);
 
-    get_idouble_list(&test, 2, &got);
-    ASSERT_EQ(2, got);
+    got = get_idouble_list(&test, 2);
+    ASSERT_EQ(2, *got);
 
-    get_idouble_list(&test, 3, &got);
-    ASSERT_EQ(3, got);
+    got = get_idouble_list(&test, 3);
+    ASSERT_EQ(3, *got);
 
     // sliced list assert
-    get_idouble_list(&split, 0, &got);
-    ASSERT_EQ(4, got);
+    got = get_idouble_list(&split, 0);
+    ASSERT_EQ(4, *got);
 
     destroy_idouble_list(&test, intdst, NULL);
     destroy_idouble_list(&split, intdst, NULL);
@@ -731,22 +709,21 @@ TEST SPLIT_05(void) {
     idouble_list_s split = slice_idouble_list(&test, 4, 2);
 
     // test list assert
-    int got = -1;
-    get_idouble_list(&test, 0, &got);
-    ASSERT_EQ(1, got);
+    int * got = get_idouble_list(&test, 0);
+    ASSERT_EQ(1, *got);
 
-    get_idouble_list(&test, 1, &got);
-    ASSERT_EQ(2, got);
+    got = get_idouble_list(&test, 1);
+    ASSERT_EQ(2, *got);
 
-    get_idouble_list(&test, 2, &got);
-    ASSERT_EQ(3, got);
+    got = get_idouble_list(&test, 2);
+    ASSERT_EQ(3, *got);
 
     // sliced list assert
-    get_idouble_list(&split, 0, &got);
-    ASSERT_EQ(4, got);
+    got = get_idouble_list(&split, 0);
+    ASSERT_EQ(4, *got);
 
-    get_idouble_list(&split, 1, &got);
-    ASSERT_EQ(0, got);
+    got = get_idouble_list(&split, 1);
+    ASSERT_EQ(0, *got);
 
     destroy_idouble_list(&test, intdst, NULL);
     destroy_idouble_list(&split, intdst, NULL);
@@ -765,22 +742,21 @@ TEST SPLIT_06(void) {
     idouble_list_s split = slice_idouble_list(&test, 4, 3);
 
     // test list assert
-    int got = -1;
-    get_idouble_list(&test, 0, &got);
-    ASSERT_EQ(2, got);
+    int * got = get_idouble_list(&test, 0);
+    ASSERT_EQ(2, *got);
 
-    get_idouble_list(&test, 1, &got);
-    ASSERT_EQ(3, got);
+    got = get_idouble_list(&test, 1);
+    ASSERT_EQ(3, *got);
 
     // sliced list assert
-    get_idouble_list(&split, 0, &got);
-    ASSERT_EQ(4, got);
+    got = get_idouble_list(&split, 0);
+    ASSERT_EQ(4, *got);
 
-    get_idouble_list(&split, 1, &got);
-    ASSERT_EQ(0, got);
+    got = get_idouble_list(&split, 1);
+    ASSERT_EQ(0, *got);
 
-    get_idouble_list(&split, 2, &got);
-    ASSERT_EQ(1, got);
+    got = get_idouble_list(&split, 2);
+    ASSERT_EQ(1, *got);
 
     destroy_idouble_list(&test, intdst, NULL);
     destroy_idouble_list(&split, intdst, NULL);
@@ -799,23 +775,21 @@ TEST SPLIT_07(void) {
     idouble_list_s split = slice_idouble_list(&test, 4, 4);
 
     // test list assert
-    int got = -1;
-
-    get_idouble_list(&test, 0, &got);
-    ASSERT_EQ(3, got);
+    int * got = get_idouble_list(&test, 0);
+    ASSERT_EQ(3, *got);
 
     // sliced list assert
-    get_idouble_list(&split, 0, &got);
-    ASSERT_EQ(4, got);
+    got = get_idouble_list(&split, 0);
+    ASSERT_EQ(4, *got);
 
-    get_idouble_list(&split, 1, &got);
-    ASSERT_EQ(0, got);
+    got = get_idouble_list(&split, 1);
+    ASSERT_EQ(0, *got);
 
-    get_idouble_list(&split, 2, &got);
-    ASSERT_EQ(1, got);
+    got = get_idouble_list(&split, 2);
+    ASSERT_EQ(1, *got);
 
-    get_idouble_list(&split, 3, &got);
-    ASSERT_EQ(2, got);
+    got = get_idouble_list(&split, 3);
+    ASSERT_EQ(2, *got);
 
     destroy_idouble_list(&test, intdst, NULL);
     destroy_idouble_list(&split, intdst, NULL);
@@ -832,15 +806,13 @@ TEST EXTRACT_01(void) {
 
     idouble_list_s extract = extract_idouble_list(&test, intfilodd, NULL);
     for (int i = 0; i < IDOUBLE_LIST_CHUNK - 1; i += 2) {
-        int s = 0;
-        get_idouble_list(&test, (size_t)(i) / 2, &s);
-        ASSERT_EQ(i, s);
+        int * s = get_idouble_list(&test, (size_t)(i) / 2);
+        ASSERT_EQ(i, *s);
     }
 
     for (int i = 1; i < IDOUBLE_LIST_CHUNK - 1; i += 2) {
-        int e = 0;
-        get_idouble_list(&extract, (size_t)(i) / 2, &e);
-        ASSERT_EQ(i, e);
+        int * e = get_idouble_list(&extract, (size_t)(i) / 2);
+        ASSERT_EQ(i, *e);
     }
 
     destroy_idouble_list(&test, intdst, NULL);
@@ -858,15 +830,13 @@ TEST EXTRACT_02(void) {
 
     idouble_list_s extract = extract_idouble_list(&test, intfilodd, NULL);
     for (int i = 0; i < IDOUBLE_LIST_CHUNK; i += 2) {
-        int s = 0;
-        get_idouble_list(&test, (size_t)(i) / 2, &s);
-        ASSERT_EQ(i, s);
+        int * s = get_idouble_list(&test, (size_t)(i) / 2);
+        ASSERT_EQ(i, *s);
     }
 
     for (int i = 1; i < IDOUBLE_LIST_CHUNK; i += 2) {
-        int e = 0;
-        get_idouble_list(&extract, (size_t)(i) / 2, &e);
-        ASSERT_EQ(i, e);
+        int * e = get_idouble_list(&extract, (size_t)(i) / 2);
+        ASSERT_EQ(i, *e);
     }
 
     destroy_idouble_list(&test, intdst, NULL);
@@ -884,15 +854,13 @@ TEST EXTRACT_03(void) {
 
     idouble_list_s extract = extract_idouble_list(&test, intfilodd, NULL);
     for (int i = 0; i < IDOUBLE_LIST_CHUNK + 1; i += 2) {
-        int s = 0;
-        get_idouble_list(&test, (size_t)(i) / 2, &s);
-        ASSERT_EQ(i, s);
+        int * s = get_idouble_list(&test, (size_t)(i) / 2);
+        ASSERT_EQ(i, *s);
     }
 
     for (int i = 1; i < IDOUBLE_LIST_CHUNK + 1; i += 2) {
-        int e = 0;
-        get_idouble_list(&extract, (size_t)(i) / 2, &e);
-        ASSERT_EQ(i, e);
+        int * e = get_idouble_list(&extract, (size_t)(i) / 2);
+        ASSERT_EQ(i, *e);
     }
 
     destroy_idouble_list(&test, intdst, NULL);
@@ -912,9 +880,8 @@ TEST MAP_NEXT_01(void) {
     each_next_idouble_list(&test, intincrement, &value);
 
     for (int i = 0; i < IDOUBLE_LIST_CHUNK - 1; ++i) {
-        int a = 0;
-        get_idouble_list(&test, (size_t)i, &a);
-        ASSERT_EQ(i + value, a);
+        int * a = get_idouble_list(&test, (size_t)i);
+        ASSERT_EQ(i + value, *a);
     }
 
     destroy_idouble_list(&test, intdst, NULL);
@@ -933,9 +900,8 @@ TEST MAP_NEXT_02(void) {
     each_next_idouble_list(&test, intincrement, &value);
 
     for (int i = 0; i < IDOUBLE_LIST_CHUNK; ++i) {
-        int a = 0;
-        get_idouble_list(&test, (size_t)i, &a);
-        ASSERT_EQ(i + value, a);
+        int * a = get_idouble_list(&test, (size_t)i);
+        ASSERT_EQ(i + value, *a);
     }
 
     destroy_idouble_list(&test, intdst, NULL);
@@ -954,9 +920,8 @@ TEST MAP_NEXT_03(void) {
     each_next_idouble_list(&test, intincrement, &value);
 
     for (int i = 0; i < IDOUBLE_LIST_CHUNK + 1; ++i) {
-        int a = 0;
-        get_idouble_list(&test, (size_t)i, &a);
-        ASSERT_EQ(i + value, a);
+        int * a = get_idouble_list(&test, (size_t)i);
+        ASSERT_EQ(i + value, *a);
     }
 
     destroy_idouble_list(&test, intdst, NULL);
@@ -975,9 +940,8 @@ TEST MAP_PREV_01(void) {
     each_prev_idouble_list(&test, intincrement, &value);
 
     for (int i = 0; i < IDOUBLE_LIST_CHUNK - 1; ++i) {
-        int a = 0;
-        get_idouble_list(&test, (size_t)i, &a);
-        ASSERT_EQ(i + value, a);
+        int * a = get_idouble_list(&test, (size_t)i);
+        ASSERT_EQ(i + value, *a);
     }
 
     destroy_idouble_list(&test, intdst, NULL);
@@ -996,9 +960,8 @@ TEST MAP_PREV_02(void) {
     each_prev_idouble_list(&test, intincrement, &value);
 
     for (int i = 0; i < IDOUBLE_LIST_CHUNK; ++i) {
-        int a = 0;
-        get_idouble_list(&test, (size_t)i, &a);
-        ASSERT_EQ(i + value, a);
+        int * a = get_idouble_list(&test, (size_t)i);
+        ASSERT_EQ(i + value, *a);
     }
 
     destroy_idouble_list(&test, intdst, NULL);
@@ -1017,9 +980,8 @@ TEST MAP_PREV_03(void) {
     each_prev_idouble_list(&test, intincrement, &value);
 
     for (int i = 0; i < IDOUBLE_LIST_CHUNK + 1; ++i) {
-        int a = 0;
-        get_idouble_list(&test, (size_t)i, &a);
-        ASSERT_EQ(i + value, a);
+        int * a = get_idouble_list(&test, (size_t)i);
+        ASSERT_EQ(i + value, *a);
     }
 
     destroy_idouble_list(&test, intdst, NULL);
@@ -1037,9 +999,8 @@ TEST APPLY_01(void) {
     apply_idouble_list(&test, intqsort, NULL);
 
     for (int i = 0; i < IDOUBLE_LIST_CHUNK - 1; ++i) {
-        int a = 0;
-        get_idouble_list(&test, (size_t)i, &a);
-        ASSERT_EQ(i, a);
+        int * a = get_idouble_list(&test, (size_t)i);
+        ASSERT_EQ(i, *a);
     }
 
     destroy_idouble_list(&test, intdst, NULL);
@@ -1057,9 +1018,8 @@ TEST APPLY_02(void) {
     apply_idouble_list(&test, intqsort, NULL);
 
     for (int i = 0; i < IDOUBLE_LIST_CHUNK; ++i) {
-        int a = 0;
-        get_idouble_list(&test, (size_t)i, &a);
-        ASSERT_EQ(i, a);
+        int * a = get_idouble_list(&test, (size_t)i);
+        ASSERT_EQ(i, *a);
     }
 
     destroy_idouble_list(&test, intdst, NULL);
@@ -1077,9 +1037,8 @@ TEST APPLY_03(void) {
     apply_idouble_list(&test, intqsort, NULL);
 
     for (int i = 0; i < IDOUBLE_LIST_CHUNK + 1; ++i) {
-        int a = 0;
-        get_idouble_list(&test, (size_t)i, &a);
-        ASSERT_EQ(i, a);
+        int * a = get_idouble_list(&test, (size_t)i);
+        ASSERT_EQ(i, *a);
     }
 
     destroy_idouble_list(&test, intdst, NULL);
@@ -1098,9 +1057,8 @@ TEST APPLY_04(void) {
     apply_idouble_list(&test, intqsort, NULL);
 
     for (int i = 0; i < IDOUBLE_LIST_CHUNK - 1; ++i) {
-        int a = 0;
-        get_idouble_list(&test, (size_t)i, &a);
-        ASSERT_EQ(i, a);
+        int * a = get_idouble_list(&test, (size_t)i);
+        ASSERT_EQ(i, *a);
     }
 
     destroy_idouble_list(&test, intdst, NULL);
@@ -1119,9 +1077,8 @@ TEST APPLY_05(void) {
     apply_idouble_list(&test, intqsort, NULL);
 
     for (int i = 0; i < IDOUBLE_LIST_CHUNK; ++i) {
-        int a = 0;
-        get_idouble_list(&test, (size_t)i, &a);
-        ASSERT_EQ(i, a);
+        int * a = get_idouble_list(&test, (size_t)i);
+        ASSERT_EQ(i, *a);
     }
 
     destroy_idouble_list(&test, intdst, NULL);
@@ -1140,9 +1097,8 @@ TEST APPLY_06(void) {
     apply_idouble_list(&test, intqsort, NULL);
 
     for (int i = 0; i < IDOUBLE_LIST_CHUNK + 1; ++i) {
-        int a = 0;
-        get_idouble_list(&test, (size_t)i, &a);
-        ASSERT_EQ(i, a);
+        int * a = get_idouble_list(&test, (size_t)i);
+        ASSERT_EQ(i, *a);
     }
 
     destroy_idouble_list(&test, intdst, NULL);
