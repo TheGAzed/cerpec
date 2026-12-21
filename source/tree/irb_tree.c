@@ -719,25 +719,28 @@ void in_order_irb_tree(irb_tree_s const * const tree, manage_fn const manage, vo
     bool left_done = false;
     size_t node = tree->root;
     while (NIL != node) {
-        size_t const parent = tree->parent[node];
-        size_t const left = tree->node[IRBT_LEFT][node];
-        size_t const right = tree->node[IRBT_RIGHT][node];
-
-        while (!left_done && NIL != left) {
-            node = left;
+        while (!left_done && NIL != tree->node[IRBT_LEFT][node]) {
+            node = tree->node[IRBT_LEFT][node];
         }
 
-        if (!manage(tree->elements + (node * tree->size), am)) { break; }
+        if (!manage(tree->elements + (node * tree->size), am)) {
+            break;
+        }
 
         left_done = true;
-        if (NIL != right) {
+        if (NIL != tree->node[IRBT_RIGHT][node]) {
             left_done = false;
-            node = right;
-        } else if (NIL != parent) {
-            while (NIL != parent && node == tree->node[IRBT_RIGHT][parent]) { node = parent; }
-            if (NIL == parent) { break; }
+            node = tree->node[IRBT_RIGHT][node];
+        } else if (NIL != tree->parent[node]) {
+            while (NIL != tree->parent[node] && node == tree->node[IRBT_RIGHT][tree->parent[node]]) {
+                node = tree->parent[node];
+            }
 
-            node = parent;
+            if (NIL == tree->parent[node]) {
+                break;
+            }
+
+            node = tree->parent[node];
         } else {
             break;
         }
