@@ -2,7 +2,6 @@
 
 #include <stdlib.h> // import exit()
 #include <string.h>
-#include <limits.h>
 
 #define NIL ((size_t)(-1))
 
@@ -502,6 +501,7 @@ void _istraight_list_resize(istraight_list_s * const list, size_t const size) {
         return;
     } // else copy elements into new array in order, and clear hole stack
 
+    // copy old elements to new array
     char * elements = list->allocator->alloc(list->capacity * list->size, list->allocator->arg);
     error((!list->capacity || elements) && "Memory allocation failed.");
 
@@ -511,6 +511,7 @@ void _istraight_list_resize(istraight_list_s * const list, size_t const size) {
     list->allocator->free(list->elements, list->allocator->arg);
     list->elements = elements;
 
+    // reset next node indexes
     list->next = list->allocator->realloc(list->next, list->capacity * sizeof(size_t), list->allocator->arg);
     error((!list->capacity || list->next) && "Memory allocation failed.");
 
@@ -523,11 +524,8 @@ void _istraight_list_resize(istraight_list_s * const list, size_t const size) {
 }
 
 size_t _istraight_list_ceil_size(size_t const size) {
-    size_t s = size > ISTRAIGHT_LIST_CHUNK ? size : size ? ISTRAIGHT_LIST_CHUNK : 0;
-
-    if (!(s & (s - 1))) { return s; }
-
-    for (size_t i = 1; i < sizeof(size_t) * CHAR_BIT; i *= 2) { s |= (s >> i); }
-
-    return (s - (s / 2)) << 1;
+    if (!size) { return 0; }
+    size_t capacity = ISTRAIGHT_LIST_CHUNK;
+    while (capacity < size) { capacity <<= 1; }
+    return capacity;
 }

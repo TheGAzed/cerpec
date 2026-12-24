@@ -2,7 +2,6 @@
 
 #include <stdlib.h> // import exit()
 #include <string.h>
-#include <limits.h>
 
 #define NIL ((size_t)(-1))
 
@@ -709,11 +708,8 @@ void _icircular_list_resize(icircular_list_s * const list, size_t const size) {
 }
 
 size_t _icircular_list_ceil_size(size_t const size) {
-    size_t s = size > ICIRCULAR_LIST_CHUNK ? size : size ? ICIRCULAR_LIST_CHUNK : 0;
-
-    if (!(s & (s - 1))) { return s; }
-
-    for (size_t i = 1; i < sizeof(size_t) * CHAR_BIT; i *= 2) { s |= (s >> i); }
-
-    return (s - (s / 2)) << 1;
+    if (!size) { return 0; }
+    size_t capacity = ICIRCULAR_LIST_CHUNK;
+    while (capacity < size) { capacity <<= 1; }
+    return capacity;
 }

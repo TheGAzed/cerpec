@@ -2,7 +2,6 @@
 
 #include <stdlib.h> // import exit()
 #include <string.h>
-#include <limits.h>
 
 /// @brief Resizes structure to new size.
 /// @param list Strcuture to resize.
@@ -700,11 +699,8 @@ void _idouble_list_fill_hole(idouble_list_s * list, const size_t hole) {
 }
 
 size_t _idouble_list_ceil_size(size_t const size) {
-    size_t s = size > IDOUBLE_LIST_CHUNK ? size : size ? IDOUBLE_LIST_CHUNK : 0;
-
-    if (!(s & (s - 1))) { return s; }
-
-    for (size_t i = 1; i < sizeof(size_t) * CHAR_BIT; i *= 2) { s |= (s >> i); }
-
-    return (s - (s / 2)) << 1;
+    if (!size) { return 0; }
+    size_t capacity = IDOUBLE_LIST_CHUNK;
+    while (capacity < size) { capacity <<= 1; }
+    return capacity;
 }
