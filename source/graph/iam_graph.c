@@ -1151,6 +1151,30 @@ void each_weight_iam_graph(iam_graph_s const * const graph, manage_fn const mana
     for (char * e = graph->edges; e < graph->edges + (graph->edge_length * s) && manage(e, am); e += s) {}
 }
 
+void each_neighbor_vertex_iam_graph(iam_graph_s const * const graph, size_t const index, manage_fn const manage, void * const am) {
+    error(graph && "Parameter can't be NULL.");
+    error(manage && "Parameter can't be NULL.");
+    error(index < graph->vertex_length && "Parameter can't exceed length.");
+
+    valid(graph->edge_size && "Edge size can't be zero.");
+    valid(graph->vertex_size && "Edge size can't be zero.");
+    valid(graph->allocator && "Allocator can't be NULL.");
+
+    size_t const v = index;
+    size_t const v_off = (v * (v - 1)) / 2;
+    for (size_t i = 0; i < graph->vertex_length - 1; i++) {
+        size_t const i_off = (i * (i + 1)) / 2;
+
+        size_t const u = (i < v) ? i : i + 1;
+        size_t const e = v <= i ? i_off + v : v_off + i;
+
+        size_t const dense_index = graph->sparse[e];
+        if (IAM_GRAPH_SPECIAL != dense_index) {
+            if (!manage(graph->vertices + u, am)) { return; }
+        }
+    }
+}
+
 void each_neighbor_weight_iam_graph(iam_graph_s const * const graph, size_t const index, manage_fn const manage, void * const am) {
     error(graph && "Parameter can't be NULL.");
     error(manage && "Parameter can't be NULL.");
@@ -1169,7 +1193,7 @@ void each_neighbor_weight_iam_graph(iam_graph_s const * const graph, size_t cons
         size_t const dense_index = graph->sparse[e];
         if (IAM_GRAPH_SPECIAL != dense_index) {
             void * weight = graph->edges + (dense_index * graph->edge_size);
-            if (!manage(&weight, am)) return;
+            if (!manage(&weight, am)) { return; }
         }
     }
 }
@@ -1193,7 +1217,7 @@ void each_neighbor_edge_iam_graph(iam_graph_s const * const graph, size_t const 
         size_t const dense_index = graph->sparse[e];
         if (IAM_GRAPH_SPECIAL != dense_index) {
             iam_edge_s edge = { .weight = graph->edges + (dense_index * graph->edge_size), .vertices = { v, u } };
-            if (!manage(&edge, am)) return;
+            if (!manage(&edge, am)) { return; }
         }
     }
 }

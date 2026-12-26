@@ -249,6 +249,13 @@ void each_edge_iam_graph(iam_graph_s const * const graph, manage_fn const manage
 /// @param am Arguments for manage function pointer.
 void each_weight_iam_graph(iam_graph_s const * const graph, manage_fn const manage, void * const am);
 
+/// @brief Iterates over each neighbor vertex index.
+/// @param graph Structure to iterate.
+/// @param index Index of vertex to iterate neighbors.
+/// @param manage Function pointer to manage each element reference using generic arguments.
+/// @param am Arguments for manage function pointer.
+void each_neighbor_vertex_iam_graph(iam_graph_s const * const graph, size_t const index, manage_fn const manage, void * const am);
+
 /// @brief Iterates over each neighbor weight of a vertex index.
 /// @param graph Structure to iterate.
 /// @param index Index of vertex to iterate neighbors.
