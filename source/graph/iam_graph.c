@@ -1170,7 +1170,8 @@ void each_neighbor_vertex_iam_graph(iam_graph_s const * const graph, size_t cons
 
         size_t const dense_index = graph->sparse[e];
         if (IAM_GRAPH_SPECIAL != dense_index) {
-            if (!manage(graph->vertices + u, am)) { return; }
+            void * vertex = graph->vertices + (graph->vertex_size * u);
+            if (!manage(vertex, am)) { return; }
         }
     }
 }
@@ -1193,7 +1194,7 @@ void each_neighbor_weight_iam_graph(iam_graph_s const * const graph, size_t cons
         size_t const dense_index = graph->sparse[e];
         if (IAM_GRAPH_SPECIAL != dense_index) {
             void * weight = graph->edges + (dense_index * graph->edge_size);
-            if (!manage(&weight, am)) { return; }
+            if (!manage(weight, am)) { return; }
         }
     }
 }
