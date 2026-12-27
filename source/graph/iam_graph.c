@@ -459,6 +459,7 @@ size_t remove_vertex_iam_graph(iam_graph_s * const graph, size_t const index, vo
         if (i != v) {
             graph->sparse[start_e] = last_index;
             if (IAM_GRAPH_SPECIAL != last_index) { graph->dense[last_index] = start_e; }
+            graph->sparse[last_e] = IAM_GRAPH_SPECIAL;
         }
     }
 
