@@ -544,7 +544,7 @@ void insert_edge_iam_graph(iam_graph_s * const graph, size_t const index_one, si
     graph->edge_length++;
 }
 
-void remove_edge_iam_graph(iam_graph_s * const graph, size_t const index_one, size_t const index_two, void * const buffer) {
+void remove_edge_iam_graph(iam_graph_s * const graph, size_t const index_one, size_t const index_two, void * const weight_buffer) {
     error(graph && "Parameter can't be NULL.");
     error(index_one != index_two && "Parameters can't be equal.");
 
@@ -567,7 +567,7 @@ void remove_edge_iam_graph(iam_graph_s * const graph, size_t const index_one, si
     error(IAM_GRAPH_SPECIAL != dense_index);
 
     void * edge = graph->edges + (dense_index * graph->edge_size);
-    memcpy(buffer, edge, graph->edge_size);
+    memcpy(weight_buffer, edge, graph->edge_size);
     graph->edge_length--;
 
     size_t const temp = graph->dense[graph->edge_length];

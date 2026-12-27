@@ -27,7 +27,7 @@ typedef struct infinite_adjacency_matrix_graph {
 
 /// @brief Graph edge represented by itself (or weight) and two vertex indexes.
 typedef struct infinite_adjacency_matrix_graph_edge {
-    char * weight;
+    void * weight;
     size_t vertices[2];
 } iam_edge_s;
 
@@ -134,8 +134,8 @@ void insert_edge_iam_graph(iam_graph_s * const graph, size_t const index_one, si
 /// @param graph Structure to remove from.
 /// @param index_one Index location of first vertex.
 /// @param index_two Index location of second vertex.
-/// @param buffer Element buffer to save removed.
-void remove_edge_iam_graph(iam_graph_s * const graph, size_t const index_one, size_t const index_two, void * const buffer);
+/// @param weight_buffer Element buffer to save removed.
+void remove_edge_iam_graph(iam_graph_s * const graph, size_t const index_one, size_t const index_two, void * const weight_buffer);
 
 /// @brief Checks if edge weight exists between two vertives.
 /// @param graph Structure to check.
