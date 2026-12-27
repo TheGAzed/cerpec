@@ -26,7 +26,7 @@ typedef struct infinite_adjacency_matrix_graph {
 } iam_graph_s;
 
 /// @brief Graph edge represented by itself (or weight) and two vertex indexes.
-typedef struct infinite_adjacency_matrix_graph_edge {
+typedef struct infinite_adjacency_matrix_edge {
     void * weight;
     size_t vertices[2];
 } iam_edge_s;
