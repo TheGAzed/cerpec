@@ -110,7 +110,7 @@ size_t insert_vertex_iam_graph(iam_graph_s * const graph, void const * const ver
 /// @param graph Structure to remove from.
 /// @param index Index location of vertex.
 /// @param buffer Element buffer to save vertex.
-/// @param destroy_edge Function pointer to destroy single edge weight element associated wtih removed vertex.
+/// @param destroy_edge Function pointer to destroy single edge weight element associated with removed vertex.
 /// @param ade Arguments for destroy function pointer.
 /// @return Index of last swapped element in vertex array.
 /// @note The last vertex in elements array (including its edges) gets swapped with the removed index vertex.

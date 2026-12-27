@@ -478,7 +478,7 @@ size_t remove_vertex_iam_graph(iam_graph_s * const graph, size_t const index, vo
         _iam_graph_vertex_resize(graph, graph->vertex_length);
     }
 
-    // if last index was removed return an invalid index, else return the last vertex' index before it was moved
+    // returns the vertex index at last position that was swapped
     return graph->vertex_length;
 }
 
