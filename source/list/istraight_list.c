@@ -86,13 +86,16 @@ istraight_list_s copy_istraight_list(istraight_list_s const * const list, copy_f
     error((!replica.capacity || replica.elements) && "Memory allocation failed.");
     error((!replica.capacity || replica.next) && "Memory allocation failed.");
 
-    // copy each element into replica (aslo make new list hole-less)
-    for (size_t i = list->head, * r = &(replica.head), index = 0; NIL != i; i = list->next[i], r = replica.next + index, index++) {
+    // copy each element into replica (also make new list hole-less)
+    size_t * r = &(replica.head);
+    for (size_t i = list->head, index = 0; NIL != i; i = list->next[i]) {
         (*r) = index;
-        replica.next[index] = NIL;
-
         copy(replica.elements + (index * replica.size), list->elements + (i * list->size), ac);
+
+        r = replica.next + index;
+        index++;
     }
+    (*r) = NIL;
 
     return replica;
 }
